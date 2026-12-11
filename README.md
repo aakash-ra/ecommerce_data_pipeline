@@ -255,6 +255,58 @@ The SQL behind the analytics, statistics and low-stock endpoints is in `sql/anal
 - Raw files are overwritten when the pipeline runs again on the same day, so only the latest extraction of each day is kept.
 - The API has no login. Anyone who can reach port 8000 can start a run.
 - The scheduler runs in a PowerShell window. If the window is closed, the scheduling stops.
+- On Windows, `Ctrl + C` can be slow to stop the scheduler while it waits for its next run. Closing the terminal window stops it right away.
 - A run is started inside the API process. If the API is stopped during a run, that run stays RUNNING until the next run marks it FAILED (after 30 minutes).
 - The API returns plain results from SQL queries. The `app/models` and `app/schemas` folders are empty, so Swagger does not show response schemas.
 - Cart totals are what customers put in their carts. They are not confirmed sales.
+
+
+
+
+## Diagrams
+
+ETL architecture:
+
+![ETL architecture diagram](docs/architecture_diagram.png)
+
+Database ER diagram:
+
+![ER diagram](docs/er_diagram.png)
+
+## Deliverables
+
+| Deliverable | Where |
+|---|---|
+| ETL architecture diagram | `docs/architecture_diagram.png` |
+| ER diagram | `docs/er_diagram.png` |
+| Database schema | `sql/schema.sql` |
+| Analytics queries | `sql/analytics.sql` |
+| Raw JSON files | `data/raw/<date>/` |
+| CSV and Parquet exports | `data/processed/<date>/` |
+| Rejected record samples | `data/rejected/<date>/rejected_records.json` and the `rejected_records` table |
+| Logs | `logs/pipeline.log` |
+| Postman collection | `docs/ecommerce_data_pipeline.postman_collection.json` |
+| Screenshots | `docs/screenshots/` (listed below) |
+| Pytest report | `pytest_report.txt` |
+| Scheduler configuration | `etl/scheduler.py`, interval set by `SCHEDULE_INTERVAL_MINUTES` in `.env` |
+| Documentation | This README |
+
+The sample data folders in the repository are dated 2026-12-11 (for example `data/raw/2026-12-11/`). Every run writes into the folder of its own date.
+
+## Screenshots
+
+All screenshots are in `docs/screenshots/`.
+
+| File | Shows |
+|---|---|
+| `swagger_source_api.png` | Swagger page of the source API |
+| `swagger_pipeline_api.png` | Swagger page of the pipeline API |
+| `swagger_pipeline_run_history.png` | Response of `GET /pipeline/history` |
+| `swagger_pipeline_rejected_records_api.png` | Response of `GET /pipeline/rejected-records` |
+| `pgadmin_ecomm_project_tables.png` | The six tables in pgAdmin |
+| `DB_pgadmin_status_check.png` | Run statuses in the `pipeline_runs` table |
+| `postman_source_products_first_page.png` | Postman: source API products, 200 |
+| `health_check_postman.png` | Postman: pipeline API health check, 200 |
+| `postman_invalid_limit_check_422.png` | Postman: invalid limit, 422 |
+| `pytest_all_testcases_passed.png` | All 77 tests passed |
+| `scheduler_running.png` | The scheduler running a pipeline run |

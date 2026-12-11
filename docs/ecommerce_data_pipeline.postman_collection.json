@@ -1,0 +1,991 @@
+{
+  "info": {
+    "name": "Ecommerce Data Pipeline",
+    "description": "Requests for the source API (port 8001) and the pipeline API (port 8000).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Source API (port 8001)",
+      "description": "Start it with: .\\venv\\Scripts\\python.exe -m uvicorn source_api.main:app --port 8001 --reload",
+      "item": [
+        {
+          "name": "Products - first page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{source_url}}/products?skip=0&limit=20",
+              "host": [
+                "{{source_url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Returns total, skip, limit and the list under 'products'. Expect 200."
+          }
+        },
+        {
+          "name": "Products - second page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{source_url}}/products?skip=20&limit=20",
+              "host": [
+                "{{source_url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "20"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Next page of products. Expect 200."
+          }
+        },
+        {
+          "name": "Products - last page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{source_url}}/products?skip=100&limit=20",
+              "host": [
+                "{{source_url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "100"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Only the last records are returned (total is 104). Expect 200."
+          }
+        },
+        {
+          "name": "Customers - first page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{source_url}}/customers?skip=0&limit=20",
+              "host": [
+                "{{source_url}}"
+              ],
+              "path": [
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Expect 200."
+          }
+        },
+        {
+          "name": "Carts - first page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{source_url}}/carts?skip=0&limit=20",
+              "host": [
+                "{{source_url}}"
+              ],
+              "path": [
+                "carts"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Expect 200."
+          }
+        },
+        {
+          "name": "Products - invalid limit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{source_url}}/products?skip=0&limit=0",
+              "host": [
+                "{{source_url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "limit must be from 1 to 100. Expect 422."
+          }
+        },
+        {
+          "name": "Admin (these change the source data)",
+          "description": "These requests change the source data or its behaviour. Run 'Simulate: normal' afterwards. To restore the data files run: .\\venv\\Scripts\\python.exe source_api\\seed_data.py",
+          "item": [
+            {
+              "name": "Add a product",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{source_url}}/admin/add-product?name=Puma%20Test%20Hoodie&category=clothing&brand=Puma&price=999&stock=50&discount_percentage=10&rating=4.0",
+                  "host": [
+                    "{{source_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "add-product"
+                  ],
+                  "query": [
+                    {
+                      "key": "name",
+                      "value": "Puma Test Hoodie"
+                    },
+                    {
+                      "key": "category",
+                      "value": "clothing"
+                    },
+                    {
+                      "key": "brand",
+                      "value": "Puma"
+                    },
+                    {
+                      "key": "price",
+                      "value": "999"
+                    },
+                    {
+                      "key": "stock",
+                      "value": "50"
+                    },
+                    {
+                      "key": "discount_percentage",
+                      "value": "10"
+                    },
+                    {
+                      "key": "rating",
+                      "value": "4.0"
+                    }
+                  ]
+                },
+                "description": "Adds a new product with the next free id. The values go in the URL (Params tab). This changes source_api/data/products.json. The next incremental run inserts it. Expect 200."
+              }
+            },
+            {
+              "name": "Change a product price",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{source_url}}/admin/products/1/price?price=1299.99",
+                  "host": [
+                    "{{source_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "products",
+                    "1",
+                    "price"
+                  ],
+                  "query": [
+                    {
+                      "key": "price",
+                      "value": "1299.99"
+                    }
+                  ]
+                },
+                "description": "Changes the price of product 1. This changes source_api/data/products.json. The next incremental run updates it. Use another id in the URL for another product. Expect 200, or 404 for an unknown id."
+              }
+            },
+            {
+              "name": "Simulate: normal",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{source_url}}/admin/simulate?mode=normal",
+                  "host": [
+                    "{{source_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "simulate"
+                  ],
+                  "query": [
+                    {
+                      "key": "mode",
+                      "value": "normal"
+                    }
+                  ]
+                },
+                "description": "Back to normal behaviour. Expect 200."
+              }
+            },
+            {
+              "name": "Simulate: error",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{source_url}}/admin/simulate?mode=error",
+                  "host": [
+                    "{{source_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "simulate"
+                  ],
+                  "query": [
+                    {
+                      "key": "mode",
+                      "value": "error"
+                    }
+                  ]
+                },
+                "description": "Every products, customers and carts request now returns 500. Expect 200 for this call."
+              }
+            },
+            {
+              "name": "Simulate: slow",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{source_url}}/admin/simulate?mode=slow",
+                  "host": [
+                    "{{source_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "simulate"
+                  ],
+                  "query": [
+                    {
+                      "key": "mode",
+                      "value": "slow"
+                    }
+                  ]
+                },
+                "description": "Every response now waits 15 seconds (longer than the pipeline timeout). Expect 200 for this call."
+              }
+            },
+            {
+              "name": "Simulate: flaky",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{source_url}}/admin/simulate?mode=flaky&count=2",
+                  "host": [
+                    "{{source_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "simulate"
+                  ],
+                  "query": [
+                    {
+                      "key": "mode",
+                      "value": "flaky"
+                    },
+                    {
+                      "key": "count",
+                      "value": "2"
+                    }
+                  ]
+                },
+                "description": "The next 2 requests fail with 500, then it works again. Expect 200 for this call."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pipeline API (port 8000)",
+      "description": "Start it with: .\\venv\\Scripts\\python.exe -m uvicorn app.main:app --port 8000 --reload",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{api_url}}/health",
+              "host": [
+                "{{api_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Expect 200 with status ok and database up."
+          }
+        },
+        {
+          "name": "Products",
+          "description": "",
+          "item": [
+            {
+              "name": "List products",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/products?skip=0&limit=10",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "skip",
+                      "value": "0"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Returns total, skip, limit and items. Expect 200."
+              }
+            },
+            {
+              "name": "List products by category",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/products?category=clothing&skip=0&limit=10",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "clothing"
+                    },
+                    {
+                      "key": "skip",
+                      "value": "0"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Only products of one category. Expect 200."
+              }
+            },
+            {
+              "name": "Product statistics",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/products/statistics",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "statistics"
+                  ]
+                },
+                "description": "Returns a summary and a summary per category. Expect 200."
+              }
+            },
+            {
+              "name": "Low stock products",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/products/low-stock",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "low-stock"
+                  ]
+                },
+                "description": "Products with stock below LOW_STOCK_THRESHOLD. Expect 200."
+              }
+            },
+            {
+              "name": "Get one product",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/products/1",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "1"
+                  ]
+                },
+                "description": "Expect 200."
+              }
+            },
+            {
+              "name": "Unknown product",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/products/9999",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "9999"
+                  ]
+                },
+                "description": "Expect 404."
+              }
+            },
+            {
+              "name": "Invalid pagination",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/products?skip=-1&limit=0",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "skip",
+                      "value": "-1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "0"
+                    }
+                  ]
+                },
+                "description": "Expect 422."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Customers",
+          "description": "",
+          "item": [
+            {
+              "name": "List customers",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/customers?skip=0&limit=10",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "customers"
+                  ],
+                  "query": [
+                    {
+                      "key": "skip",
+                      "value": "0"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Expect 200."
+              }
+            },
+            {
+              "name": "Get one customer",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/customers/1",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "customers",
+                    "1"
+                  ]
+                },
+                "description": "Expect 200."
+              }
+            },
+            {
+              "name": "Carts of one customer",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/customers/1/carts",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "customers",
+                    "1",
+                    "carts"
+                  ]
+                },
+                "description": "The customer's carts with their items. Expect 200."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Carts",
+          "description": "",
+          "item": [
+            {
+              "name": "List carts",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/carts?skip=0&limit=10",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "carts"
+                  ],
+                  "query": [
+                    {
+                      "key": "skip",
+                      "value": "0"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Expect 200."
+              }
+            },
+            {
+              "name": "Get one cart",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/carts/1",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "carts",
+                    "1"
+                  ]
+                },
+                "description": "Cart with its items and cart_total. Expect 200."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pipeline",
+          "description": "",
+          "item": [
+            {
+              "name": "Run pipeline (incremental)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/pipeline/run?load_type=incremental",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "pipeline",
+                    "run"
+                  ],
+                  "query": [
+                    {
+                      "key": "load_type",
+                      "value": "incremental"
+                    }
+                  ]
+                },
+                "description": "Starts a run in the background. Expect 202 and a run_id, or 409 if a run is already active."
+              }
+            },
+            {
+              "name": "Run pipeline (full)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/pipeline/run?load_type=full",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "pipeline",
+                    "run"
+                  ],
+                  "query": [
+                    {
+                      "key": "load_type",
+                      "value": "full"
+                    }
+                  ]
+                },
+                "description": "Deletes the four data tables and loads everything again. Expect 202, or 409."
+              }
+            },
+            {
+              "name": "Run pipeline (invalid load_type)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/pipeline/run?load_type=weekly",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "pipeline",
+                    "run"
+                  ],
+                  "query": [
+                    {
+                      "key": "load_type",
+                      "value": "weekly"
+                    }
+                  ]
+                },
+                "description": "Only incremental or full are allowed. Expect 422."
+              }
+            },
+            {
+              "name": "Pipeline status",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/pipeline/status",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "pipeline",
+                    "status"
+                  ]
+                },
+                "description": "The latest run and whether a run is active. Expect 200."
+              }
+            },
+            {
+              "name": "Run history",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/pipeline/history?skip=0&limit=10",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "pipeline",
+                    "history"
+                  ],
+                  "query": [
+                    {
+                      "key": "skip",
+                      "value": "0"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Expect 200."
+              }
+            },
+            {
+              "name": "Run details",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/pipeline/history/{{run_id}}",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "pipeline",
+                    "history",
+                    "{{run_id}}"
+                  ]
+                },
+                "description": "Change the run_id collection variable to the run you want. Expect 200, or 404 for an unknown run."
+              }
+            },
+            {
+              "name": "Rejected records",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/pipeline/rejected-records?skip=0&limit=10",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "pipeline",
+                    "rejected-records"
+                  ],
+                  "query": [
+                    {
+                      "key": "skip",
+                      "value": "0"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Expect 200."
+              }
+            },
+            {
+              "name": "Rejected records of one entity",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/pipeline/rejected-records?entity=products&skip=0&limit=10",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "pipeline",
+                    "rejected-records"
+                  ],
+                  "query": [
+                    {
+                      "key": "entity",
+                      "value": "products"
+                    },
+                    {
+                      "key": "skip",
+                      "value": "0"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "entity is products, customers or carts. Expect 200."
+              }
+            },
+            {
+              "name": "Rejected records of one run",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/pipeline/rejected-records?run_id={{run_id}}&skip=0&limit=10",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "pipeline",
+                    "rejected-records"
+                  ],
+                  "query": [
+                    {
+                      "key": "run_id",
+                      "value": "{{run_id}}"
+                    },
+                    {
+                      "key": "skip",
+                      "value": "0"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Expect 200."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Analytics",
+          "description": "",
+          "item": [
+            {
+              "name": "Summary",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/analytics/summary",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "analytics",
+                    "summary"
+                  ]
+                },
+                "description": "Expect 200."
+              }
+            },
+            {
+              "name": "Top products by price",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/analytics/top-products-by-price",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "analytics",
+                    "top-products-by-price"
+                  ]
+                },
+                "description": "Expect 200."
+              }
+            },
+            {
+              "name": "Top products by cart quantity",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/analytics/top-products-by-cart-quantity",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "analytics",
+                    "top-products-by-cart-quantity"
+                  ]
+                },
+                "description": "Expect 200."
+              }
+            },
+            {
+              "name": "Customer cart amounts",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/analytics/customer-cart-amounts",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "analytics",
+                    "customer-cart-amounts"
+                  ]
+                },
+                "description": "Cart amounts are not confirmed sales. Expect 200."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "source_url",
+      "value": "http://127.0.0.1:8001"
+    },
+    {
+      "key": "api_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "run_id",
+      "value": "1"
+    }
+  ]
+}
