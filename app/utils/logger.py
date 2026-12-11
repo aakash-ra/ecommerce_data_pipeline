@@ -2,7 +2,7 @@ import logging
 from app.config import BASE_DIR
 
 
-def get_logger(name):
+def get_logger(name: str) -> logging.Logger:
     logger = logging.getLogger(name)
     if not logger.handlers:
         logger.setLevel(logging.INFO)

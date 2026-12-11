@@ -14,7 +14,7 @@ DATABASE_URL = URL.create(
 engine = create_engine(DATABASE_URL, pool_pre_ping=True, hide_parameters=True)
 
 
-def create_tables():
+def create_tables() -> None:
     schema_file = BASE_DIR / "sql" / "schema.sql"
     statements = schema_file.read_text(encoding="utf-8").split(";")
     with engine.begin() as connection:

@@ -7,7 +7,7 @@ from etl.pipeline import AlreadyRunningError, run_now
 logger = get_logger("scheduler")
 
 
-def scheduled_run():
+def scheduled_run() -> None:
     try:
         run_id, status = run_now("INCREMENTAL")
         logger.info("Scheduled run %s finished: %s", run_id, status)
@@ -17,7 +17,7 @@ def scheduled_run():
         logger.error("Scheduled run could not start: %s", type(error).__name__)
 
 
-def main():
+def main() -> None:
     scheduler = BlockingScheduler()
     scheduler.add_job(scheduled_run, "interval", minutes=SCHEDULE_INTERVAL_MINUTES, max_instances=1, coalesce=True, next_run_time=datetime.now())
     logger.info("Scheduler started: running every %s minutes", SCHEDULE_INTERVAL_MINUTES)

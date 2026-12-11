@@ -3,13 +3,14 @@ from app.config import LOW_STOCK_THRESHOLD
 from app.services.query_service import fetch_all, fetch_one
 
 router = APIRouter(prefix="/products", tags=["products"])
+# response_model=None keeps FastAPI's normal JSON output, so prices stay numbers.
 
 PRODUCT_COLUMNS = ("product_id, name, category, brand, price, discount_percentage," "rating, stock, discounted_price, stock_value, availability")
 
 
-@router.get("")
+@router.get("", response_model=None)
 def list_products(category: str | None = None,
-                  skip: int = Query(0, ge=0), limit: int = Query(10, ge=1, le=100)):
+                  skip: int = Query(0, ge=0), limit: int = Query(10, ge=1, le=100)) -> dict:
     where = ""
     params = {}
     if category:
@@ -23,8 +24,8 @@ def list_products(category: str | None = None,
     return {"total": total, "skip": skip, "limit": limit, "items": items}
 
 
-@router.get("/statistics")
-def product_statistics():
+@router.get("/statistics", response_model=None)
+def product_statistics() -> dict:
     summary = fetch_one(
         "SELECT COUNT(*) AS total_products, ROUND(AVG(price), 2) AS average_price, "
         "MIN(price) AS min_price, MAX(price) AS max_price, SUM(stock) AS total_stock, "
@@ -35,15 +36,15 @@ def product_statistics():
     return {"summary": summary, "by_category": by_category}
 
 
-@router.get("/low-stock")
-def low_stock_products():
+@router.get("/low-stock", response_model=None)
+def low_stock_products() -> dict:
     items = fetch_all("SELECT " + PRODUCT_COLUMNS + " FROM products WHERE stock < :threshold "
                       "ORDER BY stock, product_id", {"threshold": LOW_STOCK_THRESHOLD})
     return {"threshold": LOW_STOCK_THRESHOLD, "count": len(items), "items": items}
 
 
-@router.get("/{product_id}")
-def get_product(product_id: int):
+@router.get("/{product_id}", response_model=None)
+def get_product(product_id: int) -> dict:
     product = fetch_one("SELECT " + PRODUCT_COLUMNS + " FROM products "
                         "WHERE product_id = :product_id", {"product_id": product_id})
     if product is None:

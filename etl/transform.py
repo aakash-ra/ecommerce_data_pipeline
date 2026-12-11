@@ -15,19 +15,19 @@ CART_COLUMNS = ["cart_id", "customer_id", "total_quantity", "cart_total"]
 CART_ITEM_COLUMNS = ["cart_id", "customer_id", "product_id", "quantity",
                      "price", "discounted_price", "total"]
 
-def make_rejected(entity, record, reason):
+def make_rejected(entity: str, record: dict, reason: str) -> dict:
     return {"entity": entity, "record_id": record.get("id"), "reason": reason, "record": record}
 
 
-def is_missing(value):
+def is_missing(value: object) -> bool:
     return value is None or (isinstance(value, str) and value.strip() == "")
 
 
-def is_number(value):
+def is_number(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
-def check_product(record):
+def check_product(record: dict) -> str | None:
     for field in ["id", "name", "category", "price", "stock"]:
         if is_missing(record.get(field)):
             return "missing field: " + field
@@ -52,7 +52,7 @@ def check_product(record):
     return None
 
 
-def transform_products(raw_products):
+def transform_products(raw_products: list) -> tuple[pd.DataFrame, list]:
     valid = []
     rejected = []
     seen_ids = set()
@@ -84,19 +84,19 @@ def transform_products(raw_products):
     return products, rejected
 
 
-def load_raw(entity):
+def load_raw(entity: str) -> list:
     path = RAW_DATA_DIR / date.today().isoformat() / (entity + ".json")
     with open(path, encoding="utf-8") as file:
         return json.load(file)["records"]
 
 
-def clean_text(value):
+def clean_text(value: object) -> str | None:
     if is_missing(value):
         return None
     return str(value).strip()
 
 
-def check_customer(record):
+def check_customer(record: dict) -> str | None:
     for field in ["id", "first_name", "last_name", "email"]:
         if is_missing(record.get(field)):
             return "missing field: " + field
@@ -109,7 +109,7 @@ def check_customer(record):
     return None
 
 
-def transform_customers(raw_customers):
+def transform_customers(raw_customers: list) -> tuple[pd.DataFrame, list]:
     valid = []
     rejected = []
     seen_ids = set()
@@ -144,7 +144,7 @@ def transform_customers(raw_customers):
     return customers, rejected
 
 
-def check_item(item, valid_product_ids):
+def check_item(item: object, valid_product_ids: set) -> str | None:
     if not isinstance(item, dict):
         return "invalid item"
     for field in ["product_id", "quantity", "price"]:
@@ -166,7 +166,7 @@ def check_item(item, valid_product_ids):
     return None
 
 
-def check_cart(record, valid_customer_ids, valid_product_ids):
+def check_cart(record: dict, valid_customer_ids: set, valid_product_ids: set) -> str | None:
     for field in ["id", "customer_id", "items"]:
         if is_missing(record.get(field)):
             return "missing field: " + field
@@ -187,7 +187,8 @@ def check_cart(record, valid_customer_ids, valid_product_ids):
     return None
 
 
-def transform_carts(raw_carts, customers, products):
+def transform_carts(raw_carts: list, customers: pd.DataFrame,
+                    products: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, list]:
     valid_customer_ids = set(customers["customer_id"])
     valid_product_ids = set(products["product_id"])
     carts = []
@@ -226,7 +227,7 @@ def transform_carts(raw_carts, customers, products):
     return carts_table, items_table, rejected
 
 
-def save_outputs(tables, rejected):
+def save_outputs(tables: dict, rejected: list) -> None:
     today = date.today().isoformat()
     processed_folder = PROCESSED_DATA_DIR / today
     processed_folder.mkdir(parents=True, exist_ok=True)
@@ -240,7 +241,7 @@ def save_outputs(tables, rejected):
         json.dump(rejected, file, indent=2)
 
 
-def transform_all(extracted):
+def transform_all(extracted: dict) -> tuple[dict, list, dict]:
     products, rejected_products = transform_products(extracted["products"])
     customers, rejected_customers = transform_customers(extracted["customers"])
     carts, cart_items, rejected_carts = transform_carts(extracted["carts"], customers, products)

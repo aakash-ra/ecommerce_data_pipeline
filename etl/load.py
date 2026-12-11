@@ -1,6 +1,8 @@
 import hashlib
 import sys
+import pandas as pd
 from sqlalchemy import text
+from sqlalchemy.engine import Connection
 from app.database import engine
 from app.utils.logger import get_logger
 
@@ -21,17 +23,18 @@ TABLES = [
 ]
 
 
-def make_hash(row, columns):
+def make_hash(row: dict, columns: list) -> str:
     joined = "|".join(str(row[column]) for column in columns)
     return hashlib.sha256(joined.encode("utf-8")).hexdigest()
 
 
-def dataframe_to_rows(table):
+def dataframe_to_rows(table: pd.DataFrame) -> list:
     cleaned = table.astype(object).where(table.notna(), None)
     return cleaned.to_dict("records")
 
 
-def upsert_table(connection, table, key_columns, columns, rows):
+def upsert_table(connection: Connection, table: str, key_columns: list,
+                 columns: list, rows: list) -> dict:
     key_text = ", ".join(key_columns)
     all_columns = columns + ["record_hash"]
 
@@ -70,12 +73,12 @@ def upsert_table(connection, table, key_columns, columns, rows):
     return {"inserted": inserted, "updated": updated, "unchanged": unchanged}
 
 
-def clear_tables(connection):
+def clear_tables(connection: Connection) -> None:
     for table in ["cart_items", "carts", "customers", "products"]:
         connection.execute(text("DELETE FROM " + table))
 
 
-def load_all(tables, load_type="INCREMENTAL"):
+def load_all(tables: dict, load_type: str = "INCREMENTAL") -> dict:
     totals = {"inserted": 0, "updated": 0, "unchanged": 0}
     with engine.begin() as connection:
         if load_type == "FULL":

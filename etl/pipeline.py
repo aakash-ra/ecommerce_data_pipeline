@@ -14,7 +14,7 @@ class AlreadyRunningError(Exception):
     pass
 
 
-def mark_stale_runs():
+def mark_stale_runs() -> None:
     with engine.begin() as connection:
         connection.execute(text(
             "UPDATE pipeline_runs SET status = 'FAILED', ended_at = CURRENT_TIMESTAMP, "
@@ -23,7 +23,7 @@ def mark_stale_runs():
             "AND created_at < CURRENT_TIMESTAMP - INTERVAL '30 minutes'"))
 
 
-def create_run(load_type):
+def create_run(load_type: str) -> int:
     create_tables()
     mark_stale_runs()
     try:
@@ -38,7 +38,7 @@ def create_run(load_type):
     return run_id
 
 
-def update_run(run_id, **fields):
+def update_run(run_id: int, **fields: object) -> None:
     set_text = ", ".join(name + " = :" + name for name in fields)
     fields["run_id"] = run_id
     with engine.begin() as connection:
@@ -46,7 +46,7 @@ def update_run(run_id, **fields):
             text("UPDATE pipeline_runs SET " + set_text + " WHERE run_id = :run_id"), fields)
 
 
-def save_rejected(run_id, rejected):
+def save_rejected(run_id: int, rejected: list) -> None:
     if not rejected:
         return
     rows = [{"run_id": run_id, "entity": item["entity"],
@@ -58,7 +58,7 @@ def save_rejected(run_id, rejected):
             "VALUES (:run_id, :entity, :record_id, :reason, CAST(:raw_record AS JSONB))"), rows)
 
 
-def run_pipeline(run_id, load_type):
+def run_pipeline(run_id: int, load_type: str) -> str:
     started = datetime.now()
     update_run(run_id, status="RUNNING", started_at=started)
     logger.info("Run %s started", run_id)
@@ -100,7 +100,7 @@ def run_pipeline(run_id, load_type):
     return status
 
 
-def run_now(load_type="INCREMENTAL"):
+def run_now(load_type: str = "INCREMENTAL") -> tuple[int, str]:
     run_id = create_run(load_type)
     status = run_pipeline(run_id, load_type)
     return run_id, status

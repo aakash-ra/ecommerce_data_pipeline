@@ -27,7 +27,7 @@ BRANDS = [
 ]
 
 
-def make_products():
+def make_products() -> list:
     products = []
     for product_id in range(1, 101):
         category = random.choice(list(CATEGORIES))
@@ -47,7 +47,7 @@ def make_products():
     return products
 
 
-def add_dirty_products(products):
+def add_dirty_products(products: list) -> list:
     products.append(dict(products[4]))
     products.append({"id": 101, "name": "Broken Desk Lamp", "category": "office_setup",
                      "brand": "Logitech", "price": -50.0, "discount_percentage": 10,
@@ -75,7 +75,7 @@ LOCATIONS = [
 ]
 
 
-def make_customers():
+def make_customers() -> list:
     customers = []
     for customer_id in range(1, 51):
         first = random.choice(FIRST_NAMES)
@@ -95,7 +95,7 @@ def make_customers():
     return customers
 
 
-def add_dirty_customers(customers):
+def add_dirty_customers(customers: list) -> list:
     customers.append(dict(customers[9]))
     customers.append({"id": 51, "first_name": "Neha", "last_name": "Verma",
                       "email": "neha.verma@@example", "phone": "9876543210",
@@ -109,7 +109,7 @@ def add_dirty_customers(customers):
     return customers
 
 
-def make_carts(products):
+def make_carts(products: list) -> list:
     carts = []
     for cart_id in range(1, 51):
         items = []
@@ -126,7 +126,7 @@ def make_carts(products):
     return carts
 
 
-def add_dirty_carts(carts):
+def add_dirty_carts(carts: list) -> list:
     carts.append(dict(carts[2]))
     carts.append({"id": 51, "customer_id": 999, "items": [
         {"product_id": 1, "quantity": 2, "price": 100.0,
@@ -140,7 +140,7 @@ def add_dirty_carts(carts):
     return carts
 
 
-def save_json(file_name, records):
+def save_json(file_name: str, records: list) -> None:
     with open(DATA_DIR / file_name, "w", encoding="utf-8") as file:
         json.dump(records, file, indent=2)
 

@@ -12,7 +12,7 @@ ENDPOINTS = ["products", "customers", "carts"]
 class ExtractError(Exception):
     pass
 
-def get_page(endpoint, skip, limit):
+def get_page(endpoint: str, skip: int, limit: int) -> dict:
     url = SOURCE_API_URL + "/" + endpoint
     last_error = None
     for attempt in range(1, MAX_RETRIES + 1):
@@ -37,7 +37,7 @@ def get_page(endpoint, skip, limit):
     raise ExtractError("Could not get " + endpoint + " after "
                        + str(MAX_RETRIES) + " attempts") from last_error
 
-def get_all_records(endpoint):
+def get_all_records(endpoint: str) -> tuple[list, int]:
     records = []
     skip = 0
     while True:
@@ -49,7 +49,7 @@ def get_all_records(endpoint):
     return records, page["total"]
 
 
-def save_raw(endpoint, records, total, extracted_at):
+def save_raw(endpoint: str, records: list, total: int, extracted_at: datetime) -> None:
     folder = RAW_DATA_DIR / extracted_at.strftime("%Y-%m-%d")
     folder.mkdir(parents=True, exist_ok=True)
     content = {
@@ -62,7 +62,7 @@ def save_raw(endpoint, records, total, extracted_at):
         json.dump(content, file, indent=2)
 
 
-def extract_all():
+def extract_all() -> tuple[dict, dict]:
     extracted = {}
     summary = {}
     for endpoint in ENDPOINTS:
