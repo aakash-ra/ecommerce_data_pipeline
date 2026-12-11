@@ -179,3 +179,663 @@
 2026-12-11 18:03:50,919 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 126}
 2026-12-11 18:03:50,975 INFO pipeline: Run 15 finished: PARTIAL_SUCCESS
 2026-12-11 18:03:50,976 INFO scheduler: Scheduled run 15 finished: PARTIAL_SUCCESS
+2026-12-11 18:18:13,312 WARNING extract: Attempt 1 of 3 failed for products: Status 500 from products
+2026-12-11 18:18:13,313 WARNING extract: Attempt 2 of 3 failed for products: Status 500 from products
+2026-12-11 18:18:13,524 WARNING extract: Attempt 1 of 3 failed for products: Status 500 from products
+2026-12-11 18:18:13,525 WARNING extract: Attempt 2 of 3 failed for products: Status 500 from products
+2026-12-11 18:18:13,525 WARNING extract: Attempt 3 of 3 failed for products: Status 500 from products
+2026-12-11 18:18:13,716 WARNING extract: Attempt 1 of 3 failed for products: source is down
+2026-12-11 18:18:13,716 WARNING extract: Attempt 2 of 3 failed for products: source is down
+2026-12-11 18:18:13,717 WARNING extract: Attempt 3 of 3 failed for products: source is down
+2026-12-11 18:18:14,334 WARNING extract: Attempt 1 of 3 failed for products: too slow
+2026-12-11 18:18:14,334 WARNING extract: Attempt 2 of 3 failed for products: too slow
+2026-12-11 18:18:14,335 WARNING extract: Attempt 3 of 3 failed for products: too slow
+2026-12-11 18:18:14,646 WARNING extract: Attempt 1 of 3 failed for products: not json
+2026-12-11 18:18:14,646 WARNING extract: Attempt 2 of 3 failed for products: not json
+2026-12-11 18:18:14,647 WARNING extract: Attempt 3 of 3 failed for products: not json
+2026-12-11 18:18:15,312 WARNING extract: Attempt 1 of 3 failed for products: Unexpected response shape from products
+2026-12-11 18:18:15,312 WARNING extract: Attempt 2 of 3 failed for products: Unexpected response shape from products
+2026-12-11 18:18:15,313 WARNING extract: Attempt 3 of 3 failed for products: Unexpected response shape from products
+2026-12-11 18:18:15,852 INFO extract: Extracted 2 products records
+2026-12-11 18:18:15,855 INFO extract: Extracted 2 customers records
+2026-12-11 18:18:15,857 INFO extract: Extracted 2 carts records
+2026-12-11 18:22:35,547 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 1}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 1}}
+2026-12-11 18:25:28,056 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:28,079 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:28,095 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:28,111 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:28,654 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:28,674 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:28,685 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:28,700 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:28,727 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:25:28,742 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:25:28,748 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:25:28,755 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 3}
+2026-12-11 18:25:28,996 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:29,013 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:29,023 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:29,035 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:29,062 INFO load: Loaded products: {'inserted': 0, 'updated': 1, 'unchanged': 1}
+2026-12-11 18:25:29,074 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:25:29,079 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:25:29,085 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 3}
+2026-12-11 18:25:29,604 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:29,621 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:29,630 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:29,642 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:29,669 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:25:29,678 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:25:29,682 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:25:29,688 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 3}
+2026-12-11 18:25:29,947 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:29,965 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:29,977 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:29,990 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:30,025 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:30,041 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:30,048 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:30,055 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:30,521 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:30,541 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:25:30,552 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:20,022 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:32:20,027 INFO pipeline: Run 1 started
+2026-12-11 18:32:20,350 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:32:20,382 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:20,398 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:20,408 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:20,422 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:20,427 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:32:20,583 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:32:20,586 INFO pipeline: Run 1 started
+2026-12-11 18:32:20,640 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 1}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:32:20,658 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:20,675 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:20,686 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:20,698 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:20,711 INFO pipeline: Run 1 finished: PARTIAL_SUCCESS
+2026-12-11 18:32:20,930 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:32:20,933 INFO pipeline: Run 1 started
+2026-12-11 18:32:20,934 ERROR pipeline: Run 1 failed: Could not get products after 3 attempts
+2026-12-11 18:32:20,936 INFO pipeline: Run 1 finished: FAILED
+2026-12-11 18:32:21,166 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:32:21,168 INFO pipeline: Run 1 started
+2026-12-11 18:32:21,169 ERROR pipeline: Run 1 failed: RuntimeError
+2026-12-11 18:32:21,172 INFO pipeline: Run 1 finished: FAILED
+2026-12-11 18:32:21,577 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:32:21,830 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:32:21,833 INFO pipeline: Run 1 started
+2026-12-11 18:32:21,892 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:32:21,913 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:21,932 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:21,943 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:21,954 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:21,958 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:32:21,971 INFO pipeline: Run 2 created (INCREMENTAL)
+2026-12-11 18:32:21,974 INFO pipeline: Run 2 started
+2026-12-11 18:32:22,016 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:32:22,028 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 1}
+2026-12-11 18:32:22,038 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 1}
+2026-12-11 18:32:22,043 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 1}
+2026-12-11 18:32:22,048 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 1}
+2026-12-11 18:32:22,051 INFO pipeline: Run 2 finished: SUCCESS
+2026-12-11 18:32:22,219 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:32:22,222 INFO pipeline: Run 1 started
+2026-12-11 18:32:22,222 ERROR pipeline: Run 1 failed: Could not get products after 3 attempts
+2026-12-11 18:32:22,226 INFO pipeline: Run 1 finished: FAILED
+2026-12-11 18:32:22,239 INFO pipeline: Run 2 created (INCREMENTAL)
+2026-12-11 18:32:22,241 INFO pipeline: Run 2 started
+2026-12-11 18:32:22,301 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:32:22,319 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:22,334 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:22,344 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:22,355 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:22,359 INFO pipeline: Run 2 finished: SUCCESS
+2026-12-11 18:32:22,509 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:32:22,524 INFO pipeline: Run 2 created (INCREMENTAL)
+2026-12-11 18:32:22,656 INFO pipeline: Run 1 created (FULL)
+2026-12-11 18:32:22,659 INFO pipeline: Run 1 started
+2026-12-11 18:32:22,708 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:32:22,739 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:22,752 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:22,760 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:22,769 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:32:22,773 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:34:56,620 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:56,639 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:56,649 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:56,663 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:56,904 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:56,921 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:56,932 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:56,944 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:57,329 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:57,350 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:57,361 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:57,375 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:57,889 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:57,909 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:57,920 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:57,933 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,221 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,239 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,248 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,261 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,407 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,418 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,426 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,435 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,611 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,629 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,636 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,647 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,817 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,829 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,840 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:58,853 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:59,022 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:59,038 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:59,048 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:59,061 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:59,589 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:59,609 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:59,620 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:59,634 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:59,803 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:59,821 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:59,832 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:34:59,845 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,023 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,042 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,053 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,066 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,254 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,271 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,281 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,293 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,456 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,474 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,485 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,498 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,775 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:35:00,781 INFO pipeline: Run 1 started
+2026-12-11 18:35:00,959 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:35:00,979 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:00,997 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:01,007 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:01,020 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:01,024 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:35:01,173 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:35:01,451 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:35:01,456 INFO pipeline: Run 1 started
+2026-12-11 18:35:01,508 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:35:01,528 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:01,546 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:01,556 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:01,566 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:01,569 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:35:01,740 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:35:01,744 INFO pipeline: Run 1 started
+2026-12-11 18:35:01,791 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 1}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:35:01,805 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:01,819 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:01,826 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:01,835 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:01,845 INFO pipeline: Run 1 finished: PARTIAL_SUCCESS
+2026-12-11 18:35:02,101 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,118 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,129 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,142 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,457 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,474 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,482 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,493 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,639 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,651 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,659 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,670 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,838 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,857 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,868 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:35:02,881 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:27,868 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:27,888 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:27,899 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:27,913 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,093 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,113 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,124 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,136 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,317 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,334 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,344 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,358 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,558 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,576 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,586 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,598 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,758 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,774 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,785 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,795 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,962 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,975 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,985 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:28,998 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,165 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,182 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,192 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,205 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,368 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,383 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,391 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,402 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,603 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,614 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,621 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,631 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,787 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,799 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,807 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,818 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:29,983 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,001 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,012 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,025 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,206 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,223 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,235 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,248 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,414 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,432 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,442 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,455 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,612 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,628 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,637 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,651 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:30,992 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:40:30,998 INFO pipeline: Run 1 started
+2026-12-11 18:40:31,176 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:40:31,197 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:31,215 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:31,226 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:31,237 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:31,242 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:40:31,389 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:40:31,902 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:40:31,907 INFO pipeline: Run 1 started
+2026-12-11 18:40:31,962 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:40:31,979 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:31,992 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,002 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,013 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,017 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:40:32,200 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:40:32,205 INFO pipeline: Run 1 started
+2026-12-11 18:40:32,261 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 1}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:40:32,281 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,299 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,309 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,321 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,332 INFO pipeline: Run 1 finished: PARTIAL_SUCCESS
+2026-12-11 18:40:32,563 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,578 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,589 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,602 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,774 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,787 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,797 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,808 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,966 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,981 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:32,992 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:33,003 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:33,210 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:33,230 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:33,242 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:33,256 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:33,579 WARNING extract: Attempt 1 of 3 failed for products: Status 500 from products
+2026-12-11 18:40:33,579 WARNING extract: Attempt 2 of 3 failed for products: Status 500 from products
+2026-12-11 18:40:33,676 WARNING extract: Attempt 1 of 3 failed for products: Status 500 from products
+2026-12-11 18:40:33,676 WARNING extract: Attempt 2 of 3 failed for products: Status 500 from products
+2026-12-11 18:40:33,677 WARNING extract: Attempt 3 of 3 failed for products: Status 500 from products
+2026-12-11 18:40:33,768 WARNING extract: Attempt 1 of 3 failed for products: source is down
+2026-12-11 18:40:33,769 WARNING extract: Attempt 2 of 3 failed for products: source is down
+2026-12-11 18:40:33,769 WARNING extract: Attempt 3 of 3 failed for products: source is down
+2026-12-11 18:40:33,863 WARNING extract: Attempt 1 of 3 failed for products: too slow
+2026-12-11 18:40:33,864 WARNING extract: Attempt 2 of 3 failed for products: too slow
+2026-12-11 18:40:33,864 WARNING extract: Attempt 3 of 3 failed for products: too slow
+2026-12-11 18:40:33,970 WARNING extract: Attempt 1 of 3 failed for products: not json
+2026-12-11 18:40:33,970 WARNING extract: Attempt 2 of 3 failed for products: not json
+2026-12-11 18:40:33,971 WARNING extract: Attempt 3 of 3 failed for products: not json
+2026-12-11 18:40:34,076 WARNING extract: Attempt 1 of 3 failed for products: Unexpected response shape from products
+2026-12-11 18:40:34,077 WARNING extract: Attempt 2 of 3 failed for products: Unexpected response shape from products
+2026-12-11 18:40:34,077 WARNING extract: Attempt 3 of 3 failed for products: Unexpected response shape from products
+2026-12-11 18:40:34,400 INFO extract: Extracted 2 products records
+2026-12-11 18:40:34,403 INFO extract: Extracted 2 customers records
+2026-12-11 18:40:34,405 INFO extract: Extracted 2 carts records
+2026-12-11 18:40:34,542 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:34,560 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:34,571 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:34,582 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:34,733 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:34,752 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:34,763 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:34,777 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:34,798 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:40:34,807 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:40:34,811 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:40:34,817 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 3}
+2026-12-11 18:40:34,964 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,049 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,060 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,071 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,097 INFO load: Loaded products: {'inserted': 0, 'updated': 1, 'unchanged': 1}
+2026-12-11 18:40:35,109 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:40:35,114 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:40:35,120 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 3}
+2026-12-11 18:40:35,277 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,294 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,304 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,318 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,336 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:40:35,349 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:40:35,354 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:40:35,360 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 3}
+2026-12-11 18:40:35,503 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,520 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,531 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,540 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,569 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,584 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,590 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,597 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:35,985 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:36,000 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:36,008 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:36,579 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:40:36,582 INFO pipeline: Run 1 started
+2026-12-11 18:40:36,636 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:40:36,652 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:36,670 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:36,679 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:36,689 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:36,693 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:40:36,827 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:40:36,829 INFO pipeline: Run 1 started
+2026-12-11 18:40:36,883 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 1}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:40:36,901 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:36,918 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:36,927 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:36,938 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:36,948 INFO pipeline: Run 1 finished: PARTIAL_SUCCESS
+2026-12-11 18:40:37,094 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:40:37,097 INFO pipeline: Run 1 started
+2026-12-11 18:40:37,097 ERROR pipeline: Run 1 failed: Could not get products after 3 attempts
+2026-12-11 18:40:37,100 INFO pipeline: Run 1 finished: FAILED
+2026-12-11 18:40:37,236 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:40:37,239 INFO pipeline: Run 1 started
+2026-12-11 18:40:37,239 ERROR pipeline: Run 1 failed: RuntimeError
+2026-12-11 18:40:37,242 INFO pipeline: Run 1 finished: FAILED
+2026-12-11 18:40:37,377 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:40:37,541 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:40:37,543 INFO pipeline: Run 1 started
+2026-12-11 18:40:37,600 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:40:37,619 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:37,632 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:37,639 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:37,647 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:37,650 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:40:37,660 INFO pipeline: Run 2 created (INCREMENTAL)
+2026-12-11 18:40:37,662 INFO pipeline: Run 2 started
+2026-12-11 18:40:37,699 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:40:37,708 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 1}
+2026-12-11 18:40:37,715 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 1}
+2026-12-11 18:40:37,719 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 1}
+2026-12-11 18:40:37,723 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 1}
+2026-12-11 18:40:37,725 INFO pipeline: Run 2 finished: SUCCESS
+2026-12-11 18:40:37,844 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:40:37,847 INFO pipeline: Run 1 started
+2026-12-11 18:40:37,847 ERROR pipeline: Run 1 failed: Could not get products after 3 attempts
+2026-12-11 18:40:37,849 INFO pipeline: Run 1 finished: FAILED
+2026-12-11 18:40:37,862 INFO pipeline: Run 2 created (INCREMENTAL)
+2026-12-11 18:40:37,864 INFO pipeline: Run 2 started
+2026-12-11 18:40:37,917 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:40:37,934 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:37,948 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:37,956 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:37,964 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:37,967 INFO pipeline: Run 2 finished: SUCCESS
+2026-12-11 18:40:38,105 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:40:38,121 INFO pipeline: Run 2 created (INCREMENTAL)
+2026-12-11 18:40:38,250 INFO pipeline: Run 1 created (FULL)
+2026-12-11 18:40:38,254 INFO pipeline: Run 1 started
+2026-12-11 18:40:38,312 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:40:38,341 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:38,349 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:38,356 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:38,364 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:40:38,368 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:40:41,015 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 1}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 1}}
+2026-12-11 18:44:54,926 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:54,943 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:54,954 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:54,969 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,132 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,150 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,160 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,175 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,357 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,375 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,388 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,402 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,598 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,617 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,629 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,642 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,810 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,831 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,842 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:55,855 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,030 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,048 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,059 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,074 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,510 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,529 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,538 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,553 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,717 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,734 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,745 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,759 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,936 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,957 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,969 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:56,984 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:57,189 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:57,209 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:57,222 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:57,236 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:57,565 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:57,585 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:57,597 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:57,612 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:57,870 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:57,890 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:57,902 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:57,917 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:58,223 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:58,244 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:58,256 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:58,271 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:58,575 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:58,593 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:58,605 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:58,619 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:59,344 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:44:59,351 INFO pipeline: Run 1 started
+2026-12-11 18:44:59,467 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:44:59,488 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:59,506 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:59,519 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:59,532 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:44:59,536 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:44:59,789 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:45:00,320 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:45:00,325 INFO pipeline: Run 1 started
+2026-12-11 18:45:00,402 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:45:00,423 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:00,440 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:00,451 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:00,462 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:00,466 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:45:00,899 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:45:00,904 INFO pipeline: Run 1 started
+2026-12-11 18:45:01,000 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 1}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:45:01,057 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:01,097 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:01,109 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:01,122 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:01,134 INFO pipeline: Run 1 finished: PARTIAL_SUCCESS
+2026-12-11 18:45:01,826 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:01,847 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:01,859 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:01,873 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:02,110 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:02,131 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:02,142 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:02,157 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:02,382 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:02,399 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:02,410 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:02,425 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:02,753 INFO load: Loaded products: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:02,772 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:02,784 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:02,798 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:03,253 WARNING extract: Attempt 1 of 3 failed for products: Status 500 from products
+2026-12-11 18:45:03,253 WARNING extract: Attempt 2 of 3 failed for products: Status 500 from products
+2026-12-11 18:45:03,401 WARNING extract: Attempt 1 of 3 failed for products: Status 500 from products
+2026-12-11 18:45:03,401 WARNING extract: Attempt 2 of 3 failed for products: Status 500 from products
+2026-12-11 18:45:03,402 WARNING extract: Attempt 3 of 3 failed for products: Status 500 from products
+2026-12-11 18:45:03,497 WARNING extract: Attempt 1 of 3 failed for products: source is down
+2026-12-11 18:45:03,498 WARNING extract: Attempt 2 of 3 failed for products: source is down
+2026-12-11 18:45:03,498 WARNING extract: Attempt 3 of 3 failed for products: source is down
+2026-12-11 18:45:03,693 WARNING extract: Attempt 1 of 3 failed for products: too slow
+2026-12-11 18:45:03,694 WARNING extract: Attempt 2 of 3 failed for products: too slow
+2026-12-11 18:45:03,694 WARNING extract: Attempt 3 of 3 failed for products: too slow
+2026-12-11 18:45:04,286 WARNING extract: Attempt 1 of 3 failed for products: not json
+2026-12-11 18:45:04,286 WARNING extract: Attempt 2 of 3 failed for products: not json
+2026-12-11 18:45:04,287 WARNING extract: Attempt 3 of 3 failed for products: not json
+2026-12-11 18:45:04,417 WARNING extract: Attempt 1 of 3 failed for products: Unexpected response shape from products
+2026-12-11 18:45:04,418 WARNING extract: Attempt 2 of 3 failed for products: Unexpected response shape from products
+2026-12-11 18:45:04,418 WARNING extract: Attempt 3 of 3 failed for products: Unexpected response shape from products
+2026-12-11 18:45:04,984 INFO extract: Extracted 2 products records
+2026-12-11 18:45:04,987 INFO extract: Extracted 2 customers records
+2026-12-11 18:45:04,989 INFO extract: Extracted 2 carts records
+2026-12-11 18:45:05,129 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:05,148 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:05,159 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:05,174 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:05,343 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:05,364 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:05,376 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:05,391 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:05,420 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:45:05,434 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:45:05,439 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:45:05,445 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 3}
+2026-12-11 18:45:05,624 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:05,778 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:05,790 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:05,803 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:05,828 INFO load: Loaded products: {'inserted': 0, 'updated': 1, 'unchanged': 1}
+2026-12-11 18:45:05,839 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:45:05,843 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:45:05,850 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 3}
+2026-12-11 18:45:05,992 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,010 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,022 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,035 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,062 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:45:06,074 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:45:06,080 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 2}
+2026-12-11 18:45:06,086 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 3}
+2026-12-11 18:45:06,230 INFO load: Loaded products: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,250 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,261 INFO load: Loaded carts: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,275 INFO load: Loaded cart_items: {'inserted': 3, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,311 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,325 INFO load: Loaded customers: {'inserted': 2, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,333 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,341 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,764 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,781 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:06,791 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:07,076 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:45:07,079 INFO pipeline: Run 1 started
+2026-12-11 18:45:07,141 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:45:07,162 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:07,181 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:07,191 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:07,204 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:07,208 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:45:07,346 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:45:07,349 INFO pipeline: Run 1 started
+2026-12-11 18:45:07,412 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 1}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:45:07,434 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:07,453 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:07,465 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:07,477 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:07,488 INFO pipeline: Run 1 finished: PARTIAL_SUCCESS
+2026-12-11 18:45:07,653 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:45:07,655 INFO pipeline: Run 1 started
+2026-12-11 18:45:07,656 ERROR pipeline: Run 1 failed: Could not get products after 3 attempts
+2026-12-11 18:45:07,659 INFO pipeline: Run 1 finished: FAILED
+2026-12-11 18:45:07,834 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:45:07,837 INFO pipeline: Run 1 started
+2026-12-11 18:45:07,837 ERROR pipeline: Run 1 failed: RuntimeError
+2026-12-11 18:45:07,841 INFO pipeline: Run 1 finished: FAILED
+2026-12-11 18:45:07,993 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:45:08,154 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:45:08,157 INFO pipeline: Run 1 started
+2026-12-11 18:45:08,223 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:45:08,243 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:08,261 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:08,273 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:08,286 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:08,289 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:45:08,304 INFO pipeline: Run 2 created (INCREMENTAL)
+2026-12-11 18:45:08,306 INFO pipeline: Run 2 started
+2026-12-11 18:45:08,360 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:45:08,379 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 1}
+2026-12-11 18:45:08,392 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 1}
+2026-12-11 18:45:08,398 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 1}
+2026-12-11 18:45:08,404 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 1}
+2026-12-11 18:45:08,407 INFO pipeline: Run 2 finished: SUCCESS
+2026-12-11 18:45:08,567 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:45:08,569 INFO pipeline: Run 1 started
+2026-12-11 18:45:08,570 ERROR pipeline: Run 1 failed: Could not get products after 3 attempts
+2026-12-11 18:45:08,573 INFO pipeline: Run 1 finished: FAILED
+2026-12-11 18:45:08,587 INFO pipeline: Run 2 created (INCREMENTAL)
+2026-12-11 18:45:08,590 INFO pipeline: Run 2 started
+2026-12-11 18:45:08,650 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:45:08,672 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:08,690 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:08,701 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:08,714 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:08,717 INFO pipeline: Run 2 finished: SUCCESS
+2026-12-11 18:45:08,863 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 18:45:08,882 INFO pipeline: Run 2 created (INCREMENTAL)
+2026-12-11 18:45:09,013 INFO pipeline: Run 1 created (FULL)
+2026-12-11 18:45:09,016 INFO pipeline: Run 1 started
+2026-12-11 18:45:09,088 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 0}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 0}}
+2026-12-11 18:45:09,122 INFO load: Loaded products: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:09,137 INFO load: Loaded customers: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:09,147 INFO load: Loaded carts: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:09,156 INFO load: Loaded cart_items: {'inserted': 1, 'updated': 0, 'unchanged': 0}
+2026-12-11 18:45:09,159 INFO pipeline: Run 1 finished: SUCCESS
+2026-12-11 18:45:11,918 INFO transform: Transform finished: {'products': {'valid': 1, 'rejected': 1}, 'customers': {'valid': 1, 'rejected': 0}, 'carts': {'valid': 1, 'rejected': 1}}
