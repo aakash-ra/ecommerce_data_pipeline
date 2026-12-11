@@ -1,0 +1,10 @@
+fastapi==0.166.0
+uvicorn==0.56.0
+SQLAlchemy==2.1.10
+psycopg[binary]==3.3.10
+pydantic==2.14.4
+python-dotenv==1.2.4
+requests==2.34.2
+pandas==3.1.2
+pyarrow==26.0.1
+APScheduler==3.11.3
