@@ -1,0 +1,110 @@
+import json
+from datetime import datetime
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
+from app.config import SOURCE_API_URL
+from app.database import create_tables, engine
+from app.utils.logger import get_logger
+from etl.extract import ExtractError, extract_all
+from etl.load import load_all
+from etl.transform import transform_all
+
+logger = get_logger("pipeline")
+class AlreadyRunningError(Exception):
+    pass
+
+
+def mark_stale_runs():
+    with engine.begin() as connection:
+        connection.execute(text(
+            "UPDATE pipeline_runs SET status = 'FAILED', ended_at = CURRENT_TIMESTAMP, "
+            "error_message = 'Run did not finish (marked as stale)' "
+            "WHERE status IN ('PENDING', 'RUNNING') "
+            "AND created_at < CURRENT_TIMESTAMP - INTERVAL '30 minutes'"))
+
+
+def create_run(load_type):
+    create_tables()
+    mark_stale_runs()
+    try:
+        with engine.begin() as connection:
+            run_id = connection.execute(
+                text("INSERT INTO pipeline_runs (status, load_type, source) "
+                     "VALUES ('PENDING', :load_type, :source) RETURNING run_id"),
+                {"load_type": load_type, "source": SOURCE_API_URL}).scalar()
+    except IntegrityError:
+        raise AlreadyRunningError("A pipeline run is already in progress") from None
+    logger.info("Run %s created (%s)", run_id, load_type)
+    return run_id
+
+
+def update_run(run_id, **fields):
+    set_text = ", ".join(name + " = :" + name for name in fields)
+    fields["run_id"] = run_id
+    with engine.begin() as connection:
+        connection.execute(
+            text("UPDATE pipeline_runs SET " + set_text + " WHERE run_id = :run_id"), fields)
+
+
+def save_rejected(run_id, rejected):
+    if not rejected:
+        return
+    rows = [{"run_id": run_id, "entity": item["entity"],
+             "record_id": str(item["record_id"]), "reason": item["reason"],
+             "raw_record": json.dumps(item["record"])} for item in rejected]
+    with engine.begin() as connection:
+        connection.execute(text(
+            "INSERT INTO rejected_records (run_id, entity, record_id, reason, raw_record) "
+            "VALUES (:run_id, :entity, :record_id, :reason, CAST(:raw_record AS JSONB))"), rows)
+
+
+def run_pipeline(run_id, load_type):
+    started = datetime.now()
+    update_run(run_id, status="RUNNING", started_at=started)
+    logger.info("Run %s started", run_id)
+
+    extracted_count = 0
+    valid_count = 0
+    rejected_count = 0
+    totals = {"inserted": 0, "updated": 0, "unchanged": 0}
+    error_message = None
+    try:
+        extracted, summary = extract_all()
+        extracted_count = sum(item["count"] for item in summary.values())
+        tables, rejected, counts = transform_all(extracted)
+        valid_count = sum(item["valid"] for item in counts.values())
+        rejected_count = len(rejected)
+        totals = load_all(tables, load_type)
+        save_rejected(run_id, rejected)
+        status = "PARTIAL_SUCCESS" if rejected_count > 0 else "SUCCESS"
+    except Exception as error:
+        status = "FAILED"
+        error_message = str(error) if isinstance(error, ExtractError) else type(error).__name__
+        logger.error("Run %s failed: %s", run_id, error_message)
+
+    ended = datetime.now()
+    update_run(
+        run_id,
+        status=status,
+        ended_at=ended,
+        duration_seconds=round((ended - started).total_seconds(), 2),
+        extracted_count=extracted_count,
+        valid_count=valid_count,
+        rejected_count=rejected_count,
+        inserted_count=totals["inserted"],
+        updated_count=totals["updated"],
+        unchanged_count=totals["unchanged"],
+        error_message=error_message,
+    )
+    logger.info("Run %s finished: %s", run_id, status)
+    return status
+
+
+def run_now(load_type="INCREMENTAL"):
+    run_id = create_run(load_type)
+    status = run_pipeline(run_id, load_type)
+    return run_id, status
+
+
+if __name__ == "__main__":
+    print(run_now())

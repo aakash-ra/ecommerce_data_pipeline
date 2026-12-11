@@ -1,0 +1,270 @@
+import json
+import re
+from datetime import date
+import pandas as pd
+from app.config import PROCESSED_DATA_DIR, RAW_DATA_DIR, REJECTED_DATA_DIR
+from app.utils.logger import get_logger
+
+logger = get_logger("transform")
+
+PRODUCT_COLUMNS = ["product_id", "name", "category", "brand", "price","discount_percentage", "rating", "stock"]
+CUSTOMER_COLUMNS = ["customer_id", "first_name", "last_name", "full_name","email", "phone", "city", "state", "country"]
+EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+CART_COLUMNS = ["cart_id", "customer_id", "total_quantity", "cart_total"]
+CART_ITEM_COLUMNS = ["cart_id", "customer_id", "product_id", "quantity",
+                     "price", "discounted_price", "total"]
+
+def make_rejected(entity, record, reason):
+    return {"entity": entity, "record_id": record.get("id"), "reason": reason, "record": record}
+
+
+def is_missing(value):
+    return value is None or (isinstance(value, str) and value.strip() == "")
+
+
+def is_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def check_product(record):
+    for field in ["id", "name", "category", "price", "stock"]:
+        if is_missing(record.get(field)):
+            return "missing field: " + field
+    if not isinstance(record["id"], int):
+        return "invalid type: id"
+    if not isinstance(record["name"], str) or not isinstance(record["category"], str):
+        return "invalid type: name or category"
+    if not is_number(record["price"]):
+        return "invalid type: price"
+    if not isinstance(record["stock"], int):
+        return "invalid type: stock"
+    if record["price"] < 0:
+        return "negative price"
+    if record["stock"] < 0:
+        return "negative stock"
+    discount = record.get("discount_percentage")
+    if discount is not None and (not is_number(discount) or not 0 <= discount <= 100):
+        return "invalid discount_percentage"
+    rating = record.get("rating")
+    if rating is not None and (not is_number(rating) or not 0 <= rating <= 5):
+        return "invalid rating"
+    return None
+
+
+def transform_products(raw_products):
+    valid = []
+    rejected = []
+    seen_ids = set()
+    for record in raw_products:
+        reason = check_product(record)
+        if reason is None and record["id"] in seen_ids:
+            reason = "duplicate id"
+        if reason is not None:
+            rejected.append(make_rejected("products", record, reason))
+            continue
+        seen_ids.add(record["id"])
+        valid.append({
+            "product_id": record["id"],
+            "name": record["name"].strip(),
+            "category": record["category"].strip().lower(),
+            "brand": record.get("brand") or "Unknown",
+            "price": record["price"],
+            "discount_percentage": record.get("discount_percentage") or 0,
+            "rating": record.get("rating"),
+            "stock": record["stock"],
+        })
+
+    products = pd.DataFrame(valid, columns=PRODUCT_COLUMNS)
+    products["discounted_price"] = (
+        products["price"] * (1 - products["discount_percentage"] / 100)).round(2)
+    products["stock_value"] = (products["price"] * products["stock"]).round(2)
+    products["availability"] = "Out of Stock"
+    products.loc[products["stock"] > 0, "availability"] = "In Stock"
+    return products, rejected
+
+
+def load_raw(entity):
+    path = RAW_DATA_DIR / date.today().isoformat() / (entity + ".json")
+    with open(path, encoding="utf-8") as file:
+        return json.load(file)["records"]
+
+
+def clean_text(value):
+    if is_missing(value):
+        return None
+    return str(value).strip()
+
+
+def check_customer(record):
+    for field in ["id", "first_name", "last_name", "email"]:
+        if is_missing(record.get(field)):
+            return "missing field: " + field
+    if not isinstance(record["id"], int):
+        return "invalid type: id"
+    if not isinstance(record["first_name"], str) or not isinstance(record["last_name"], str):
+        return "invalid type: name"
+    if not isinstance(record["email"], str) or not EMAIL_PATTERN.match(record["email"].strip()):
+        return "invalid email"
+    return None
+
+
+def transform_customers(raw_customers):
+    valid = []
+    rejected = []
+    seen_ids = set()
+    seen_emails = set()
+    for record in raw_customers:
+        reason = check_customer(record)
+        if reason is None and record["id"] in seen_ids:
+            reason = "duplicate id"
+        if reason is None and record["email"].strip().lower() in seen_emails:
+            reason = "duplicate email"
+        if reason is not None:
+            rejected.append(make_rejected("customers", record, reason))
+            continue
+        email = record["email"].strip().lower()
+        seen_ids.add(record["id"])
+        seen_emails.add(email)
+        first_name = record["first_name"].strip().title()
+        last_name = record["last_name"].strip().title()
+        valid.append({
+            "customer_id": record["id"],
+            "first_name": first_name,
+            "last_name": last_name,
+            "full_name": first_name + " " + last_name,
+            "email": email,
+            "phone": clean_text(record.get("phone")),
+            "city": clean_text(record.get("city")),
+            "state": clean_text(record.get("state")),
+            "country": clean_text(record.get("country")),
+        })
+
+    customers = pd.DataFrame(valid, columns=CUSTOMER_COLUMNS)
+    return customers, rejected
+
+
+def check_item(item, valid_product_ids):
+    if not isinstance(item, dict):
+        return "invalid item"
+    for field in ["product_id", "quantity", "price"]:
+        if is_missing(item.get(field)):
+            return "item missing field: " + field
+    if not isinstance(item["product_id"], int) or not isinstance(item["quantity"], int):
+        return "item invalid type: product_id or quantity"
+    if not is_number(item["price"]):
+        return "item invalid type: price"
+    if item["quantity"] < 0:
+        return "negative quantity"
+    if item["price"] < 0:
+        return "negative price"
+    discount = item.get("discount_percentage")
+    if discount is not None and (not is_number(discount) or not 0 <= discount <= 100):
+        return "invalid discount_percentage"
+    if item["product_id"] not in valid_product_ids:
+        return "unknown product"
+    return None
+
+
+def check_cart(record, valid_customer_ids, valid_product_ids):
+    for field in ["id", "customer_id", "items"]:
+        if is_missing(record.get(field)):
+            return "missing field: " + field
+    if not isinstance(record["id"], int) or not isinstance(record["customer_id"], int):
+        return "invalid type: id or customer_id"
+    if not isinstance(record["items"], list) or len(record["items"]) == 0:
+        return "cart has no items"
+    if record["customer_id"] not in valid_customer_ids:
+        return "unknown customer"
+    seen_products = set()
+    for item in record["items"]:
+        reason = check_item(item, valid_product_ids)
+        if reason is not None:
+            return reason
+        if item["product_id"] in seen_products:
+            return "duplicate product in cart"
+        seen_products.add(item["product_id"])
+    return None
+
+
+def transform_carts(raw_carts, customers, products):
+    valid_customer_ids = set(customers["customer_id"])
+    valid_product_ids = set(products["product_id"])
+    carts = []
+    items = []
+    rejected = []
+    seen_ids = set()
+    for record in raw_carts:
+        reason = check_cart(record, valid_customer_ids, valid_product_ids)
+        if reason is None and record["id"] in seen_ids:
+            reason = "duplicate id"
+        if reason is not None:
+            rejected.append(make_rejected("carts", record, reason))
+            continue
+        seen_ids.add(record["id"])
+        cart_total = 0
+        total_quantity = 0
+        for item in record["items"]:
+            discount = item.get("discount_percentage") or 0
+            discounted_price = round(item["price"] * (1 - discount / 100), 2)
+            total = round(discounted_price * item["quantity"], 2)
+            items.append({
+                "cart_id": record["id"],
+                "customer_id": record["customer_id"],
+                "product_id": item["product_id"],
+                "quantity": item["quantity"],
+                "price": item["price"],
+                "discounted_price": discounted_price,
+                "total": total,
+            })
+            cart_total += total
+            total_quantity += item["quantity"]
+        carts.append({"cart_id": record["id"], "customer_id": record["customer_id"],
+                      "total_quantity": total_quantity, "cart_total": round(cart_total, 2)})
+    carts_table = pd.DataFrame(carts, columns=CART_COLUMNS)
+    items_table = pd.DataFrame(items, columns=CART_ITEM_COLUMNS)
+    return carts_table, items_table, rejected
+
+
+def save_outputs(tables, rejected):
+    today = date.today().isoformat()
+    processed_folder = PROCESSED_DATA_DIR / today
+    processed_folder.mkdir(parents=True, exist_ok=True)
+    for name, table in tables.items():
+        table.to_csv(processed_folder / (name + ".csv"), index=False)
+        table.to_parquet(processed_folder / (name + ".parquet"), index=False)
+
+    rejected_folder = REJECTED_DATA_DIR / today
+    rejected_folder.mkdir(parents=True, exist_ok=True)
+    with open(rejected_folder / "rejected_records.json", "w", encoding="utf-8") as file:
+        json.dump(rejected, file, indent=2)
+
+
+def transform_all(extracted):
+    products, rejected_products = transform_products(extracted["products"])
+    customers, rejected_customers = transform_customers(extracted["customers"])
+    carts, cart_items, rejected_carts = transform_carts(extracted["carts"], customers, products)
+
+    tables = {"products": products, "customers": customers,
+              "carts": carts, "cart_items": cart_items}
+    rejected = rejected_products + rejected_customers + rejected_carts
+    counts = {
+        "products": {"valid": len(products), "rejected": len(rejected_products)},
+        "customers": {"valid": len(customers), "rejected": len(rejected_customers)},
+        "carts": {"valid": len(carts), "rejected": len(rejected_carts)},
+    }
+    save_outputs(tables, rejected)
+    logger.info("Transform finished: %s", counts)
+    return tables, rejected, counts
+
+
+
+if __name__ == "__main__":
+    extracted = {name: load_raw(name) for name in ["products", "customers", "carts"]}
+    tables, rejected, counts = transform_all(extracted)
+    print(counts)
+    print(len(tables["cart_items"]), "cart item rows")
+    for item in rejected:
+        if item["entity"] == "carts":
+            print(item["entity"], item["record_id"], item["reason"])
+    print(tables["cart_items"].head(3).to_string())

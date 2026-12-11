@@ -1,0 +1,80 @@
+import json
+import time
+from datetime import datetime
+import requests
+from app.config import (MAX_RETRIES, PAGE_SIZE, RAW_DATA_DIR, REQUEST_TIMEOUT_SECONDS, SOURCE_API_URL)
+from app.utils.logger import get_logger
+
+logger = get_logger("extract")
+
+ENDPOINTS = ["products", "customers", "carts"]
+
+class ExtractError(Exception):
+    pass
+
+def get_page(endpoint, skip, limit):
+    url = SOURCE_API_URL + "/" + endpoint
+    last_error = None
+    for attempt in range(1, MAX_RETRIES + 1):
+        try:
+            response = requests.get(
+                url,
+                params={"skip": skip, "limit": limit},
+                timeout=REQUEST_TIMEOUT_SECONDS,
+            )
+            if response.status_code != 200:
+                raise ExtractError("Status " + str(response.status_code) + " from " + endpoint)
+            data = response.json()
+            if endpoint not in data or "total" not in data:
+                raise ExtractError("Unexpected response shape from " + endpoint)
+            return data
+        except (requests.RequestException, ValueError, ExtractError) as error:
+            last_error = error
+            logger.warning("Attempt %s of %s failed for %s: %s",
+                           attempt, MAX_RETRIES, endpoint, error)
+            if attempt < MAX_RETRIES:
+                time.sleep(attempt)
+    raise ExtractError("Could not get " + endpoint + " after "
+                       + str(MAX_RETRIES) + " attempts") from last_error
+
+def get_all_records(endpoint):
+    records = []
+    skip = 0
+    while True:
+        page = get_page(endpoint, skip, PAGE_SIZE)
+        records.extend(page[endpoint])
+        skip += PAGE_SIZE
+        if skip >= page["total"]:
+            break
+    return records, page["total"]
+
+
+def save_raw(endpoint, records, total, extracted_at):
+    folder = RAW_DATA_DIR / extracted_at.strftime("%Y-%m-%d")
+    folder.mkdir(parents=True, exist_ok=True)
+    content = {
+        "endpoint": endpoint,
+        "extracted_at": extracted_at.isoformat(),
+        "total": total,
+        "records": records,
+    }
+    with open(folder / (endpoint + ".json"), "w", encoding="utf-8") as file:
+        json.dump(content, file, indent=2)
+
+
+def extract_all():
+    extracted = {}
+    summary = {}
+    for endpoint in ENDPOINTS:
+        started = datetime.now()
+        records, total = get_all_records(endpoint)
+        save_raw(endpoint, records, total, started)
+        extracted[endpoint] = records
+        summary[endpoint] = {"count": len(records), "extracted_at": started.isoformat()}
+        logger.info("Extracted %s %s records", len(records), endpoint)
+    return extracted, summary
+
+
+if __name__ == "__main__":
+    extracted, summary = extract_all()
+    print(summary)

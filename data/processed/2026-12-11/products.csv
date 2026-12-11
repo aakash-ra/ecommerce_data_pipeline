@@ -1,0 +1,101 @@
+product_id,name,category,brand,price,discount_percentage,rating,stock,discounted_price,stock_value,availability
+1,Allen Solly Casual Sneakers,clothing,Allen Solly,131.26,14.86,2.8,97,111.75,12732.22,In Stock
+2,Logitech Cotton Shirt,clothing,Logitech,19.03,25.07,2.7,0,14.26,0.0,Out of Stock
+3,Roadster Bookshelf,office_setup,Roadster,297.62,3.07,2.3,5,288.48,1488.1,In Stock
+4,Levi's Storage Container,home_kitchen,Levi's,469.88,11.44,1.9,108,416.13,50747.04,In Stock
+5,Roadster Storage Container,home_kitchen,Roadster,383.03,28.18,3.2,88,275.09,33706.64,In Stock
+6,Logitech Slim Fit Jeans,clothing,Logitech,476.36,27.8,2.7,142,343.93,67643.12,In Stock
+7,Decathlon Non-Stick Pan,home_kitchen,Decathlon,64.84,9.98,3.9,128,58.37,8299.52,In Stock
+8,Roadster Bag,office_setup,Roadster,155.17,17.63,4.5,129,127.81,20016.93,In Stock
+9,Levi's Bag,office_setup,Levi's,242.71,22.31,2.6,44,188.56,10679.24,In Stock
+10,Nivia Cycle,gym_fit,Nivia,47.8,19.91,1.4,41,38.28,1959.8,In Stock
+11,Nivia Laptop Stand,electronics,Nivia,247.4,0.89,1.2,148,245.2,36615.2,In Stock
+12,Peter England Desk,office_setup,Peter England,253.61,29.46,4.1,138,178.9,34998.18,In Stock
+13,Puma Wireless Mouse,electronics,Puma,259.32,28.57,3.3,117,185.23,30340.44,In Stock
+14,Levi's Cycle,gym_fit,Levi's,194.93,25.71,4.8,131,144.81,25535.83,In Stock
+15,Samsung Casual Sneakers,clothing,Samsung,106.72,28.49,2.9,93,76.32,9924.96,In Stock
+16,Roadster Smartwatch,electronics,Roadster,470.8,12.4,4.3,106,412.42,49904.8,In Stock
+17,Samsung Yoga Mat,gym_fit,Samsung,272.35,23.59,2.3,7,208.1,1906.45,In Stock
+18,Samsung Slim Fit Jeans,clothing,Samsung,294.31,25.83,4.2,65,218.29,19130.15,In Stock
+19,Allen Solly Pressure Cooker,home_kitchen,Allen Solly,434.7,13.59,4.0,71,375.62,30863.7,In Stock
+20,Allen Solly Hoodie,clothing,Allen Solly,399.66,5.54,2.2,42,377.52,16785.72,In Stock
+21,Samsung Hoodie,clothing,Samsung,476.22,19.7,3.6,75,382.4,35716.5,In Stock
+22,Logitech Bookshelf,office_setup,Logitech,239.52,0.71,2.5,107,237.82,25628.64,In Stock
+23,Allen Solly Hoodie,clothing,Allen Solly,130.46,21.9,4.9,110,101.89,14350.6,In Stock
+24,Levi's Non-Stick Pan,home_kitchen,Levi's,201.67,1.06,4.8,114,199.53,22990.38,In Stock
+25,Samsung Laptop Stand,electronics,Samsung,416.96,29.31,3.5,132,294.75,55038.72,In Stock
+26,Samsung Desk,office_setup,Samsung,326.01,11.85,3.3,82,287.38,26732.82,In Stock
+27,Decathlon Chair,office_setup,Decathlon,67.21,6.36,1.2,18,62.94,1209.78,In Stock
+28,Decathlon Water Bottle,home_kitchen,Decathlon,373.2,12.49,2.0,2,326.59,746.4,In Stock
+29,Roadster Bluetooth Earbuds,electronics,Roadster,481.29,17.11,1.7,130,398.94,62567.7,In Stock
+30,Roadster Dinner Set,home_kitchen,Roadster,176.73,6.17,3.7,110,165.83,19440.3,In Stock
+31,Logitech Wireless Mouse,electronics,Logitech,56.69,19.98,2.2,127,45.36,7199.63,In Stock
+32,Puma Water Bottle,home_kitchen,Puma,450.34,0.54,1.8,83,447.91,37378.22,In Stock
+33,Nivia Wireless Mouse,electronics,Nivia,217.47,8.0,1.4,97,200.07,21094.59,In Stock
+34,Samsung USB Cable,electronics,Samsung,244.83,29.57,1.9,10,172.43,2448.3,In Stock
+35,Peter England Non-Stick Pan,home_kitchen,Peter England,87.44,16.15,2.1,85,73.32,7432.4,In Stock
+36,Decathlon Smartwatch,electronics,Decathlon,187.21,10.21,2.2,125,168.1,23401.25,In Stock
+37,Samsung Casual Sneakers,clothing,Samsung,386.28,9.62,2.6,97,349.12,37469.16,In Stock
+38,Nivia Slim Fit Jeans,clothing,Nivia,61.77,17.62,4.7,19,50.89,1173.63,In Stock
+39,Roadster Smartwatch,electronics,Roadster,285.15,28.57,2.5,75,203.68,21386.25,In Stock
+40,Allen Solly Smartwatch,electronics,Allen Solly,231.6,8.32,4.1,75,212.33,17370.0,In Stock
+41,Levi's Storage Container,home_kitchen,Levi's,50.38,3.45,4.5,10,48.64,503.8,In Stock
+42,Puma Slim Fit Jeans,clothing,Puma,85.2,13.53,3.7,40,73.67,3408.0,In Stock
+43,Puma Dinner Set,home_kitchen,Puma,404.21,16.29,4.3,140,338.36,56589.4,In Stock
+44,Nivia Gym Gloves,gym_fit,Nivia,54.56,19.56,1.2,2,43.89,109.12,In Stock
+45,Nivia Cycle,gym_fit,Nivia,227.67,9.4,1.3,81,206.27,18441.27,In Stock
+46,Allen Solly Laptop Stand,electronics,Allen Solly,128.78,23.55,4.1,138,98.45,17771.64,In Stock
+47,Decathlon Bookshelf,office_setup,Decathlon,95.7,6.24,1.8,92,89.73,8804.4,In Stock
+48,Allen Solly Water Bottle,home_kitchen,Allen Solly,491.77,13.44,3.6,86,425.68,42292.22,In Stock
+49,Decathlon Track Pants,clothing,Decathlon,25.32,5.6,4.2,148,23.9,3747.36,In Stock
+50,Nivia Dumbbells,gym_fit,Nivia,54.97,18.34,4.2,23,44.89,1264.31,In Stock
+51,Levi's Slim Fit Jeans,clothing,Levi's,405.09,12.05,2.1,18,356.28,7291.62,In Stock
+52,Levi's Pressure Cooker,home_kitchen,Levi's,148.96,23.77,3.0,39,113.55,5809.44,In Stock
+53,Nivia Storage Container,home_kitchen,Nivia,43.17,28.48,1.7,38,30.88,1640.46,In Stock
+54,Decathlon Hoodie,clothing,Decathlon,57.9,15.43,4.7,75,48.97,4342.5,In Stock
+55,Peter England Slim Fit Jeans,clothing,Peter England,275.02,21.68,4.1,141,215.4,38777.82,In Stock
+56,Decathlon Slim Fit Jeans,clothing,Decathlon,219.16,4.74,3.9,63,208.77,13807.08,In Stock
+57,Logitech Yoga Mat,gym_fit,Logitech,405.09,16.48,3.2,137,338.33,55497.33,In Stock
+58,Puma Chair,office_setup,Puma,418.96,5.15,2.9,106,397.38,44409.76,In Stock
+59,Levi's Bluetooth Earbuds,electronics,Levi's,347.39,17.4,3.4,35,286.94,12158.65,In Stock
+60,Puma Treadmills,gym_fit,Puma,284.22,5.17,1.4,124,269.53,35243.28,In Stock
+61,Samsung Non-Stick Pan,home_kitchen,Samsung,162.03,26.79,4.7,57,118.62,9235.71,In Stock
+62,Logitech Hoodie,clothing,Logitech,345.04,28.7,3.9,86,246.01,29673.44,In Stock
+63,Decathlon Smartwatch,electronics,Decathlon,486.32,6.58,4.7,130,454.32,63221.6,In Stock
+64,Samsung Dumbbells,gym_fit,Samsung,384.18,26.49,2.2,76,282.41,29197.68,In Stock
+65,Peter England USB Cable,electronics,Peter England,352.13,22.09,3.4,31,274.34,10916.03,In Stock
+66,Puma Smartwatch,electronics,Puma,92.26,7.52,1.9,145,85.32,13377.7,In Stock
+67,Puma Dinner Set,home_kitchen,Puma,359.99,10.44,3.1,42,322.41,15119.58,In Stock
+68,Samsung Bluetooth Earbuds,electronics,Samsung,490.7,24.24,3.5,68,371.75,33367.6,In Stock
+69,Allen Solly Non-Stick Pan,home_kitchen,Allen Solly,225.3,27.73,4.9,97,162.82,21854.1,In Stock
+70,Peter England Lamp,office_setup,Peter England,455.49,13.14,3.5,124,395.64,56480.76,In Stock
+71,Puma Cotton Shirt,clothing,Puma,302.34,12.25,1.5,75,265.3,22675.5,In Stock
+72,Puma Dumbbells,gym_fit,Puma,376.04,0.12,1.8,112,375.59,42116.48,In Stock
+73,Levi's Bluetooth Earbuds,electronics,Levi's,315.63,18.17,4.3,52,258.28,16412.76,In Stock
+74,Peter England Hoodie,clothing,Peter England,273.46,8.2,3.3,64,251.04,17501.44,In Stock
+75,Samsung Desk,office_setup,Samsung,181.69,12.6,1.5,53,158.8,9629.57,In Stock
+76,Roadster Laptop Stand,electronics,Roadster,145.6,3.24,4.2,30,140.88,4368.0,In Stock
+77,Samsung Bluetooth Earbuds,electronics,Samsung,151.72,20.22,3.9,34,121.04,5158.48,In Stock
+78,Nivia Storage Container,home_kitchen,Nivia,288.43,9.34,3.0,91,261.49,26247.13,In Stock
+79,Levi's USB Cable,electronics,Levi's,66.33,21.54,2.4,138,52.04,9153.54,In Stock
+80,Logitech Bookshelf,office_setup,Logitech,60.98,27.53,2.5,142,44.19,8659.16,In Stock
+81,Samsung Water Bottle,home_kitchen,Samsung,103.45,27.7,3.4,132,74.79,13655.4,In Stock
+82,Peter England Bookshelf,office_setup,Peter England,227.45,20.07,1.8,134,181.8,30478.3,In Stock
+83,Puma Dinner Set,home_kitchen,Puma,485.3,10.08,3.5,17,436.38,8250.1,In Stock
+84,Decathlon Desk,office_setup,Decathlon,316.69,12.21,3.5,101,278.02,31985.69,In Stock
+85,Allen Solly Dumbbells,gym_fit,Allen Solly,408.59,18.16,2.4,67,334.39,27375.53,In Stock
+86,Decathlon Bag,office_setup,Decathlon,80.27,24.99,2.9,119,60.21,9552.13,In Stock
+87,Decathlon Bluetooth Earbuds,electronics,Decathlon,257.59,22.34,2.7,90,200.04,23183.1,In Stock
+88,Levi's Dinner Set,home_kitchen,Levi's,86.25,21.31,1.6,23,67.87,1983.75,In Stock
+89,Decathlon Bookshelf,office_setup,Decathlon,108.4,6.23,4.5,68,101.65,7371.2,In Stock
+90,Samsung Pressure Cooker,home_kitchen,Samsung,331.1,14.04,3.2,12,284.61,3973.2,In Stock
+91,Samsung Hoodie,clothing,Samsung,138.53,18.29,1.9,143,113.19,19809.79,In Stock
+92,Logitech Desk,office_setup,Logitech,395.93,26.0,2.3,56,292.99,22172.08,In Stock
+93,Roadster Cycle,gym_fit,Roadster,422.68,0.92,4.6,103,418.79,43536.04,In Stock
+94,Roadster Gym Gloves,gym_fit,Roadster,393.78,5.7,3.5,42,371.33,16538.76,In Stock
+95,Peter England Laptop Stand,electronics,Peter England,305.1,7.86,3.1,35,281.12,10678.5,In Stock
+96,Nivia Track Pants,clothing,Nivia,158.33,12.02,1.5,52,139.3,8233.16,In Stock
+97,Allen Solly Yoga Mat,gym_fit,Allen Solly,117.67,9.64,4.7,47,106.33,5530.49,In Stock
+98,Levi's Pressure Cooker,home_kitchen,Levi's,444.99,6.5,1.1,135,416.07,60073.65,In Stock
+99,Nivia Laptop Stand,electronics,Nivia,333.15,8.24,3.5,44,305.7,14658.6,In Stock
+100,Puma Non-Stick Pan,home_kitchen,Puma,120.44,13.49,4.0,59,104.19,7105.96,In Stock

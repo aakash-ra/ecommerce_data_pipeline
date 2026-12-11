@@ -1,0 +1,52 @@
+customer_id,first_name,last_name,full_name,email,phone,city,state,country
+1,Meera,Iyer,Meera Iyer,meera.iyer1@example.com,9687357722,Bengaluru,Karnataka,India
+2,Diya,Shah,Diya Shah,diya.shah2@example.com,9585005860,Mumbai,Maharashtra,India
+3,Rohan,Gupta,Rohan Gupta,rohan.gupta3@example.com,9737393106,Bengaluru,Karnataka,India
+4,Riya,Singh,Riya Singh,riya.singh4@example.com,9149626148,Ahmedabad,Gujarat,India
+5,Aarav,Sharma,Aarav Sharma,aarav.sharma5@example.com,9443140435,Bengaluru,Karnataka,India
+6,Vikram,Joshi,Vikram Joshi,vikram.joshi6@example.com,9310329146,Pune,Maharashtra,India
+7,Vikram,Mehta,Vikram Mehta,vikram.mehta7@example.com,9263501973,Delhi,Delhi,India
+8,Aarav,Sharma,Aarav Sharma,aarav.sharma8@example.com,9255883958,Bengaluru,Karnataka,India
+9,Arjun,Sharma,Arjun Sharma,arjun.sharma9@example.com,9507474167,Chennai,Tamil Nadu,India
+10,Rohan,Mehta,Rohan Mehta,rohan.mehta10@example.com,9597023572,Ahmedabad,Gujarat,India
+11,Rohan,Sharma,Rohan Sharma,rohan.sharma11@example.com,9676578541,Ahmedabad,Gujarat,India
+12,Aarav,Nair,Aarav Nair,aarav.nair12@example.com,9145972020,Mumbai,Maharashtra,India
+13,Rohan,Patel,Rohan Patel,rohan.patel13@example.com,9197750994,Bengaluru,Karnataka,India
+14,Meera,Sharma,Meera Sharma,meera.sharma14@example.com,9784524389,Bengaluru,Karnataka,India
+15,Kabir,Iyer,Kabir Iyer,kabir.iyer15@example.com,9977395247,Delhi,Delhi,India
+16,Meera,Reddy,Meera Reddy,meera.reddy16@example.com,9454125406,Bengaluru,Karnataka,India
+17,Rohan,Iyer,Rohan Iyer,rohan.iyer17@example.com,9782479257,Delhi,Delhi,India
+18,Meera,Singh,Meera Singh,meera.singh18@example.com,9731279675,Ahmedabad,Gujarat,India
+19,Diya,Mehta,Diya Mehta,diya.mehta19@example.com,9560070319,Pune,Maharashtra,India
+20,Diya,Nair,Diya Nair,diya.nair20@example.com,9660677670,Delhi,Delhi,India
+21,Aarav,Gupta,Aarav Gupta,aarav.gupta21@example.com,9543079590,Chennai,Tamil Nadu,India
+22,Arjun,Singh,Arjun Singh,arjun.singh22@example.com,9675960341,Delhi,Delhi,India
+23,Vikram,Patel,Vikram Patel,vikram.patel23@example.com,9386791087,Delhi,Delhi,India
+24,Diya,Patel,Diya Patel,diya.patel24@example.com,9290673424,Pune,Maharashtra,India
+25,Riya,Mehta,Riya Mehta,riya.mehta25@example.com,9318341656,Ahmedabad,Gujarat,India
+26,Vikram,Sharma,Vikram Sharma,vikram.sharma26@example.com,9784105414,Ahmedabad,Gujarat,India
+27,Riya,Nair,Riya Nair,riya.nair27@example.com,9638081886,Bengaluru,Karnataka,India
+28,Isha,Patel,Isha Patel,isha.patel28@example.com,9143076308,Pune,Maharashtra,India
+29,Kabir,Nair,Kabir Nair,kabir.nair29@example.com,9576043195,Ahmedabad,Gujarat,India
+30,Kabir,Shah,Kabir Shah,kabir.shah30@example.com,9578978096,Delhi,Delhi,India
+31,Aarav,Nair,Aarav Nair,aarav.nair31@example.com,9197041135,Pune,Maharashtra,India
+32,Rohan,Gupta,Rohan Gupta,rohan.gupta32@example.com,9424097820,Ahmedabad,Gujarat,India
+33,Aarav,Shah,Aarav Shah,aarav.shah33@example.com,9886629890,Ahmedabad,Gujarat,India
+34,Rohan,Gupta,Rohan Gupta,rohan.gupta34@example.com,9239591697,Delhi,Delhi,India
+35,Rohan,Shah,Rohan Shah,rohan.shah35@example.com,9827773438,Ahmedabad,Gujarat,India
+36,Rohan,Patel,Rohan Patel,rohan.patel36@example.com,9363485498,Bengaluru,Karnataka,India
+37,Arjun,Nair,Arjun Nair,arjun.nair37@example.com,9454449869,Mumbai,Maharashtra,India
+38,Isha,Nair,Isha Nair,isha.nair38@example.com,9727215893,Bengaluru,Karnataka,India
+39,Anaya,Patel,Anaya Patel,anaya.patel39@example.com,9800696995,Mumbai,Maharashtra,India
+40,Anaya,Nair,Anaya Nair,anaya.nair40@example.com,9872429994,Chennai,Tamil Nadu,India
+41,Diya,Nair,Diya Nair,diya.nair41@example.com,9132500410,Chennai,Tamil Nadu,India
+42,Rohan,Mehta,Rohan Mehta,rohan.mehta42@example.com,9497662295,Mumbai,Maharashtra,India
+43,Vikram,Nair,Vikram Nair,vikram.nair43@example.com,9204561072,Pune,Maharashtra,India
+44,Vikram,Gupta,Vikram Gupta,vikram.gupta44@example.com,9717300258,Mumbai,Maharashtra,India
+45,Riya,Sharma,Riya Sharma,riya.sharma45@example.com,9975044477,Pune,Maharashtra,India
+46,Arjun,Gupta,Arjun Gupta,arjun.gupta46@example.com,9420319715,Bengaluru,Karnataka,India
+47,Isha,Gupta,Isha Gupta,isha.gupta47@example.com,9449276076,Pune,Maharashtra,India
+48,Arjun,Nair,Arjun Nair,arjun.nair48@example.com,9664926071,Ahmedabad,Gujarat,India
+49,Riya,Mehta,Riya Mehta,riya.mehta49@example.com,9880401709,Pune,Maharashtra,India
+50,Isha,Gupta,Isha Gupta,isha.gupta50@example.com,9173922983,Chennai,Tamil Nadu,India
+53,Sunil,Bhatt,Sunil Bhatt,sunil.bhatt@example.com,9988776655,Ahmedabad,Gujarat,India

@@ -1,0 +1,546 @@
+{
+  "endpoint": "customers",
+  "extracted_at": "2026-12-11T17:52:52.339736",
+  "total": 54,
+  "records": [
+    {
+      "id": 1,
+      "first_name": "Meera",
+      "last_name": "Iyer",
+      "email": "meera.iyer1@example.com",
+      "phone": "9687357722",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India"
+    },
+    {
+      "id": 2,
+      "first_name": "Diya",
+      "last_name": "Shah",
+      "email": "diya.shah2@example.com",
+      "phone": "9585005860",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 3,
+      "first_name": "Rohan",
+      "last_name": "Gupta",
+      "email": "rohan.gupta3@example.com",
+      "phone": "9737393106",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India"
+    },
+    {
+      "id": 4,
+      "first_name": "Riya",
+      "last_name": "Singh",
+      "email": "riya.singh4@example.com",
+      "phone": "9149626148",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    },
+    {
+      "id": 5,
+      "first_name": "Aarav",
+      "last_name": "Sharma",
+      "email": "aarav.sharma5@example.com",
+      "phone": "9443140435",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India"
+    },
+    {
+      "id": 6,
+      "first_name": "Vikram",
+      "last_name": "Joshi",
+      "email": "vikram.joshi6@example.com",
+      "phone": "9310329146",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 7,
+      "first_name": "Vikram",
+      "last_name": "Mehta",
+      "email": "vikram.mehta7@example.com",
+      "phone": "9263501973",
+      "city": "Delhi",
+      "state": "Delhi",
+      "country": "India"
+    },
+    {
+      "id": 8,
+      "first_name": "Aarav",
+      "last_name": "Sharma",
+      "email": "aarav.sharma8@example.com",
+      "phone": "9255883958",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India"
+    },
+    {
+      "id": 9,
+      "first_name": "Arjun",
+      "last_name": "Sharma",
+      "email": "arjun.sharma9@example.com",
+      "phone": "9507474167",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "country": "India"
+    },
+    {
+      "id": 10,
+      "first_name": "Rohan",
+      "last_name": "Mehta",
+      "email": "rohan.mehta10@example.com",
+      "phone": "9597023572",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    },
+    {
+      "id": 11,
+      "first_name": "Rohan",
+      "last_name": "Sharma",
+      "email": "rohan.sharma11@example.com",
+      "phone": "9676578541",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    },
+    {
+      "id": 12,
+      "first_name": "Aarav",
+      "last_name": "Nair",
+      "email": "aarav.nair12@example.com",
+      "phone": "9145972020",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 13,
+      "first_name": "Rohan",
+      "last_name": "Patel",
+      "email": "rohan.patel13@example.com",
+      "phone": "9197750994",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India"
+    },
+    {
+      "id": 14,
+      "first_name": "Meera",
+      "last_name": "Sharma",
+      "email": "meera.sharma14@example.com",
+      "phone": "9784524389",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India"
+    },
+    {
+      "id": 15,
+      "first_name": "Kabir",
+      "last_name": "Iyer",
+      "email": "kabir.iyer15@example.com",
+      "phone": "9977395247",
+      "city": "Delhi",
+      "state": "Delhi",
+      "country": "India"
+    },
+    {
+      "id": 16,
+      "first_name": "Meera",
+      "last_name": "Reddy",
+      "email": "meera.reddy16@example.com",
+      "phone": "9454125406",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India"
+    },
+    {
+      "id": 17,
+      "first_name": "Rohan",
+      "last_name": "Iyer",
+      "email": "rohan.iyer17@example.com",
+      "phone": "9782479257",
+      "city": "Delhi",
+      "state": "Delhi",
+      "country": "India"
+    },
+    {
+      "id": 18,
+      "first_name": "Meera",
+      "last_name": "Singh",
+      "email": "meera.singh18@example.com",
+      "phone": "9731279675",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    },
+    {
+      "id": 19,
+      "first_name": "Diya",
+      "last_name": "Mehta",
+      "email": "diya.mehta19@example.com",
+      "phone": "9560070319",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 20,
+      "first_name": "Diya",
+      "last_name": "Nair",
+      "email": "diya.nair20@example.com",
+      "phone": "9660677670",
+      "city": "Delhi",
+      "state": "Delhi",
+      "country": "India"
+    },
+    {
+      "id": 21,
+      "first_name": "Aarav",
+      "last_name": "Gupta",
+      "email": "aarav.gupta21@example.com",
+      "phone": "9543079590",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "country": "India"
+    },
+    {
+      "id": 22,
+      "first_name": "Arjun",
+      "last_name": "Singh",
+      "email": "arjun.singh22@example.com",
+      "phone": "9675960341",
+      "city": "Delhi",
+      "state": "Delhi",
+      "country": "India"
+    },
+    {
+      "id": 23,
+      "first_name": "Vikram",
+      "last_name": "Patel",
+      "email": "vikram.patel23@example.com",
+      "phone": "9386791087",
+      "city": "Delhi",
+      "state": "Delhi",
+      "country": "India"
+    },
+    {
+      "id": 24,
+      "first_name": "Diya",
+      "last_name": "Patel",
+      "email": "diya.patel24@example.com",
+      "phone": "9290673424",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 25,
+      "first_name": "Riya",
+      "last_name": "Mehta",
+      "email": "riya.mehta25@example.com",
+      "phone": "9318341656",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    },
+    {
+      "id": 26,
+      "first_name": "Vikram",
+      "last_name": "Sharma",
+      "email": "vikram.sharma26@example.com",
+      "phone": "9784105414",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    },
+    {
+      "id": 27,
+      "first_name": "Riya",
+      "last_name": "Nair",
+      "email": "riya.nair27@example.com",
+      "phone": "9638081886",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India"
+    },
+    {
+      "id": 28,
+      "first_name": "Isha",
+      "last_name": "Patel",
+      "email": "isha.patel28@example.com",
+      "phone": "9143076308",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 29,
+      "first_name": "Kabir",
+      "last_name": "Nair",
+      "email": "kabir.nair29@example.com",
+      "phone": "9576043195",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    },
+    {
+      "id": 30,
+      "first_name": "Kabir",
+      "last_name": "Shah",
+      "email": "kabir.shah30@example.com",
+      "phone": "9578978096",
+      "city": "Delhi",
+      "state": "Delhi",
+      "country": "India"
+    },
+    {
+      "id": 31,
+      "first_name": "Aarav",
+      "last_name": "Nair",
+      "email": "aarav.nair31@example.com",
+      "phone": "9197041135",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 32,
+      "first_name": "Rohan",
+      "last_name": "Gupta",
+      "email": "rohan.gupta32@example.com",
+      "phone": "9424097820",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    },
+    {
+      "id": 33,
+      "first_name": "Aarav",
+      "last_name": "Shah",
+      "email": "aarav.shah33@example.com",
+      "phone": "9886629890",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    },
+    {
+      "id": 34,
+      "first_name": "Rohan",
+      "last_name": "Gupta",
+      "email": "rohan.gupta34@example.com",
+      "phone": "9239591697",
+      "city": "Delhi",
+      "state": "Delhi",
+      "country": "India"
+    },
+    {
+      "id": 35,
+      "first_name": "Rohan",
+      "last_name": "Shah",
+      "email": "rohan.shah35@example.com",
+      "phone": "9827773438",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    },
+    {
+      "id": 36,
+      "first_name": "Rohan",
+      "last_name": "Patel",
+      "email": "rohan.patel36@example.com",
+      "phone": "9363485498",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India"
+    },
+    {
+      "id": 37,
+      "first_name": "Arjun",
+      "last_name": "Nair",
+      "email": "arjun.nair37@example.com",
+      "phone": "9454449869",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 38,
+      "first_name": "Isha",
+      "last_name": "Nair",
+      "email": "isha.nair38@example.com",
+      "phone": "9727215893",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India"
+    },
+    {
+      "id": 39,
+      "first_name": "Anaya",
+      "last_name": "Patel",
+      "email": "anaya.patel39@example.com",
+      "phone": "9800696995",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 40,
+      "first_name": "Anaya",
+      "last_name": "Nair",
+      "email": "anaya.nair40@example.com",
+      "phone": "9872429994",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "country": "India"
+    },
+    {
+      "id": 41,
+      "first_name": "Diya",
+      "last_name": "Nair",
+      "email": "diya.nair41@example.com",
+      "phone": "9132500410",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "country": "India"
+    },
+    {
+      "id": 42,
+      "first_name": "Rohan",
+      "last_name": "Mehta",
+      "email": "rohan.mehta42@example.com",
+      "phone": "9497662295",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 43,
+      "first_name": "Vikram",
+      "last_name": "Nair",
+      "email": "vikram.nair43@example.com",
+      "phone": "9204561072",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 44,
+      "first_name": "Vikram",
+      "last_name": "Gupta",
+      "email": "vikram.gupta44@example.com",
+      "phone": "9717300258",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 45,
+      "first_name": "Riya",
+      "last_name": "Sharma",
+      "email": "riya.sharma45@example.com",
+      "phone": "9975044477",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 46,
+      "first_name": "Arjun",
+      "last_name": "Gupta",
+      "email": "arjun.gupta46@example.com",
+      "phone": "9420319715",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India"
+    },
+    {
+      "id": 47,
+      "first_name": "Isha",
+      "last_name": "Gupta",
+      "email": "isha.gupta47@example.com",
+      "phone": "9449276076",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 48,
+      "first_name": "Arjun",
+      "last_name": "Nair",
+      "email": "arjun.nair48@example.com",
+      "phone": "9664926071",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    },
+    {
+      "id": 49,
+      "first_name": "Riya",
+      "last_name": "Mehta",
+      "email": "riya.mehta49@example.com",
+      "phone": "9880401709",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 50,
+      "first_name": "Isha",
+      "last_name": "Gupta",
+      "email": "isha.gupta50@example.com",
+      "phone": "9173922983",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "country": "India"
+    },
+    {
+      "id": 10,
+      "first_name": "Rohan",
+      "last_name": "Mehta",
+      "email": "rohan.mehta10@example.com",
+      "phone": "9597023572",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    },
+    {
+      "id": 51,
+      "first_name": "Neha",
+      "last_name": "Verma",
+      "email": "neha.verma@@example",
+      "phone": "9876543210",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India"
+    },
+    {
+      "id": 52,
+      "last_name": "Kumar",
+      "email": "kumar52@example.com",
+      "phone": "9123456780",
+      "city": "Delhi",
+      "state": "Delhi",
+      "country": "India"
+    },
+    {
+      "id": 53,
+      "first_name": "  sUNIL ",
+      "last_name": "BHATT",
+      "email": "sunil.bhatt@example.com",
+      "phone": "9988776655",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+2026-12-11 16:08:03,792 INFO test: hello
+2026-12-11 16:16:49,448 INFO extract: Extracted 104 products records
+2026-12-11 16:16:49,612 INFO extract: Extracted 54 customers records
+2026-12-11 16:16:49,787 INFO extract: Extracted 54 carts records
+2026-12-11 16:18:06,855 WARNING extract: Attempt 1 of 3 failed for products: Status 500 from products
+2026-12-11 16:18:07,877 WARNING extract: Attempt 2 of 3 failed for products: Status 500 from products
+2026-12-11 16:18:09,951 INFO extract: Extracted 104 products records
+2026-12-11 16:18:09,982 INFO extract: Extracted 54 customers records
+2026-12-11 16:18:10,036 INFO extract: Extracted 54 carts records
+2026-12-11 16:19:31,464 WARNING extract: Attempt 1 of 3 failed for products: Status 500 from products
+2026-12-11 16:19:32,519 WARNING extract: Attempt 2 of 3 failed for products: Status 500 from products
+2026-12-11 16:19:34,544 WARNING extract: Attempt 3 of 3 failed for products: Status 500 from products
+2026-12-11 16:20:19,267 INFO extract: Extracted 104 products records
+2026-12-11 16:20:19,301 INFO extract: Extracted 54 customers records
+2026-12-11 16:20:19,356 INFO extract: Extracted 54 carts records
+2026-12-11 16:42:32,359 INFO transform: Transform finished: {'products': {'valid': 100, 'rejected': 4}, 'customers': {'valid': 51, 'rejected': 3}, 'carts': {'valid': 50, 'rejected': 4}}
+2026-12-11 17:00:48,955 INFO extract: Extracted 104 products records
+2026-12-11 17:00:49,198 INFO extract: Extracted 54 customers records
+2026-12-11 17:00:49,269 INFO extract: Extracted 54 carts records
+2026-12-11 17:00:49,547 INFO transform: Transform finished: {'products': {'valid': 100, 'rejected': 4}, 'customers': {'valid': 51, 'rejected': 3}, 'carts': {'valid': 50, 'rejected': 4}}
+2026-12-11 17:00:49,828 INFO load: Loaded products: {'inserted': 100, 'updated': 0, 'unchanged': 0}
+2026-12-11 17:00:49,863 INFO load: Loaded customers: {'inserted': 51, 'updated': 0, 'unchanged': 0}
+2026-12-11 17:00:49,895 INFO load: Loaded carts: {'inserted': 50, 'updated': 0, 'unchanged': 0}
+2026-12-11 17:00:49,960 INFO load: Loaded cart_items: {'inserted': 126, 'updated': 0, 'unchanged': 0}
+2026-12-11 17:01:52,336 INFO extract: Extracted 104 products records
+2026-12-11 17:01:52,368 INFO extract: Extracted 54 customers records
+2026-12-11 17:01:52,433 INFO extract: Extracted 54 carts records
+2026-12-11 17:01:52,558 INFO transform: Transform finished: {'products': {'valid': 100, 'rejected': 4}, 'customers': {'valid': 51, 'rejected': 3}, 'carts': {'valid': 50, 'rejected': 4}}
+2026-12-11 17:01:52,741 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 100}
+2026-12-11 17:01:52,757 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 51}
+2026-12-11 17:01:52,767 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 50}
+2026-12-11 17:01:52,785 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 126}
+2026-12-11 17:05:57,403 INFO extract: Extracted 105 products records
+2026-12-11 17:05:57,440 INFO extract: Extracted 54 customers records
+2026-12-11 17:05:57,515 INFO extract: Extracted 54 carts records
+2026-12-11 17:05:57,635 INFO transform: Transform finished: {'products': {'valid': 101, 'rejected': 4}, 'customers': {'valid': 51, 'rejected': 3}, 'carts': {'valid': 50, 'rejected': 4}}
+2026-12-11 17:05:57,805 INFO load: Loaded products: {'inserted': 1, 'updated': 1, 'unchanged': 99}
+2026-12-11 17:05:57,823 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 51}
+2026-12-11 17:05:57,834 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 50}
+2026-12-11 17:05:57,848 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 126}
+2026-12-11 17:10:51,257 INFO extract: Extracted 104 products records
+2026-12-11 17:10:51,381 INFO extract: Extracted 54 customers records
+2026-12-11 17:10:51,523 INFO extract: Extracted 54 carts records
+2026-12-11 17:10:51,888 INFO transform: Transform finished: {'products': {'valid': 100, 'rejected': 4}, 'customers': {'valid': 51, 'rejected': 3}, 'carts': {'valid': 50, 'rejected': 4}}
+2026-12-11 17:10:52,233 INFO load: Loaded products: {'inserted': 100, 'updated': 0, 'unchanged': 0}
+2026-12-11 17:10:52,255 INFO load: Loaded customers: {'inserted': 51, 'updated': 0, 'unchanged': 0}
+2026-12-11 17:10:52,278 INFO load: Loaded carts: {'inserted': 50, 'updated': 0, 'unchanged': 0}
+2026-12-11 17:10:52,333 INFO load: Loaded cart_items: {'inserted': 126, 'updated': 0, 'unchanged': 0}
+2026-12-11 17:12:05,428 INFO pipeline: Run 1 created (INCREMENTAL)
+2026-12-11 17:12:05,432 INFO pipeline: Run 1 started
+2026-12-11 17:12:05,546 INFO extract: Extracted 104 products records
+2026-12-11 17:12:05,580 INFO extract: Extracted 54 customers records
+2026-12-11 17:12:05,632 INFO extract: Extracted 54 carts records
+2026-12-11 17:12:05,739 INFO transform: Transform finished: {'products': {'valid': 100, 'rejected': 4}, 'customers': {'valid': 51, 'rejected': 3}, 'carts': {'valid': 50, 'rejected': 4}}
+2026-12-11 17:12:05,757 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 100}
+2026-12-11 17:12:05,776 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 51}
+2026-12-11 17:12:05,786 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 50}
+2026-12-11 17:12:05,800 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 126}
+2026-12-11 17:12:05,819 INFO pipeline: Run 1 finished: PARTIAL_SUCCESS
+2026-12-11 17:14:22,258 INFO pipeline: Run 2 created (INCREMENTAL)
+2026-12-11 17:14:22,262 INFO pipeline: Run 2 started
+2026-12-11 17:14:22,273 WARNING extract: Attempt 1 of 3 failed for products: Status 500 from products
+2026-12-11 17:14:23,279 WARNING extract: Attempt 2 of 3 failed for products: Status 500 from products
+2026-12-11 17:14:25,286 WARNING extract: Attempt 3 of 3 failed for products: Status 500 from products
+2026-12-11 17:14:25,287 ERROR pipeline: Run 2 failed: Could not get products after 3 attempts
+2026-12-11 17:14:25,290 INFO pipeline: Run 2 finished: FAILED
+2026-12-11 17:15:17,507 INFO pipeline: Run 3 created (INCREMENTAL)
+2026-12-11 17:15:17,511 INFO pipeline: Run 3 started
+2026-12-11 17:15:17,591 INFO extract: Extracted 104 products records
+2026-12-11 17:15:17,628 INFO extract: Extracted 54 customers records
+2026-12-11 17:15:17,686 INFO extract: Extracted 54 carts records
+2026-12-11 17:15:17,807 INFO transform: Transform finished: {'products': {'valid': 100, 'rejected': 4}, 'customers': {'valid': 51, 'rejected': 3}, 'carts': {'valid': 50, 'rejected': 4}}
+2026-12-11 17:15:17,836 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 100}
+2026-12-11 17:15:17,856 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 51}
+2026-12-11 17:15:17,869 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 50}
+2026-12-11 17:15:17,883 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 126}
+2026-12-11 17:15:17,897 INFO pipeline: Run 3 finished: PARTIAL_SUCCESS
+2026-12-11 17:16:01,076 INFO pipeline: Run 4 created (INCREMENTAL)
+2026-12-11 17:16:01,080 INFO pipeline: Run 4 started
+2026-12-11 17:16:01,161 INFO extract: Extracted 104 products records
+2026-12-11 17:16:01,199 INFO extract: Extracted 54 customers records
+2026-12-11 17:16:01,257 INFO extract: Extracted 54 carts records
+2026-12-11 17:16:01,370 INFO transform: Transform finished: {'products': {'valid': 100, 'rejected': 4}, 'customers': {'valid': 51, 'rejected': 3}, 'carts': {'valid': 50, 'rejected': 4}}
+2026-12-11 17:16:01,392 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 100}
+2026-12-11 17:16:01,408 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 51}
+2026-12-11 17:16:01,418 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 50}
+2026-12-11 17:16:01,434 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 126}
+2026-12-11 17:16:01,449 INFO pipeline: Run 4 finished: PARTIAL_SUCCESS
+2026-12-11 17:16:45,046 INFO pipeline: Run 5 created (INCREMENTAL)
+2026-12-11 17:16:45,049 INFO pipeline: Run 5 started
+2026-12-11 17:16:45,116 INFO extract: Extracted 104 products records
+2026-12-11 17:16:45,148 INFO extract: Extracted 54 customers records
+2026-12-11 17:16:45,197 INFO extract: Extracted 54 carts records
+2026-12-11 17:16:45,297 INFO transform: Transform finished: {'products': {'valid': 100, 'rejected': 4}, 'customers': {'valid': 51, 'rejected': 3}, 'carts': {'valid': 50, 'rejected': 4}}
+2026-12-11 17:16:45,319 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 100}
+2026-12-11 17:16:45,339 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 51}
+2026-12-11 17:16:45,349 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 50}
+2026-12-11 17:16:45,363 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 126}
+2026-12-11 17:16:45,395 INFO pipeline: Run 5 finished: PARTIAL_SUCCESS
+2026-12-11 17:17:04,490 INFO pipeline: Run 6 created (INCREMENTAL)
+2026-12-11 17:17:04,493 INFO pipeline: Run 6 started
+2026-12-11 17:17:04,566 INFO extract: Extracted 104 products records
+2026-12-11 17:17:04,598 INFO extract: Extracted 54 customers records
+2026-12-11 17:17:04,643 INFO extract: Extracted 54 carts records
+2026-12-11 17:17:04,759 INFO transform: Transform finished: {'products': {'valid': 100, 'rejected': 4}, 'customers': {'valid': 51, 'rejected': 3}, 'carts': {'valid': 50, 'rejected': 4}}
+2026-12-11 17:17:04,786 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 100}
+2026-12-11 17:17:04,808 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 51}
+2026-12-11 17:17:04,826 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 50}
+2026-12-11 17:17:04,842 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 126}
+2026-12-11 17:17:04,869 INFO pipeline: Run 6 finished: PARTIAL_SUCCESS
+2026-12-11 17:17:05,983 INFO pipeline: Run 7 created (INCREMENTAL)
+2026-12-11 17:17:05,987 INFO pipeline: Run 7 started
+2026-12-11 17:17:06,081 INFO extract: Extracted 104 products records
+2026-12-11 17:17:06,216 INFO extract: Extracted 54 customers records
+2026-12-11 17:17:06,414 INFO extract: Extracted 54 carts records
+2026-12-11 17:17:06,776 INFO transform: Transform finished: {'products': {'valid': 100, 'rejected': 4}, 'customers': {'valid': 51, 'rejected': 3}, 'carts': {'valid': 50, 'rejected': 4}}
+2026-12-11 17:17:06,859 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 100}
+2026-12-11 17:17:06,904 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 51}
+2026-12-11 17:17:06,958 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 50}
+2026-12-11 17:17:06,992 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 126}
+2026-12-11 17:17:07,022 INFO pipeline: Run 7 finished: PARTIAL_SUCCESS
+2026-12-11 17:17:16,383 INFO pipeline: Run 8 created (INCREMENTAL)
+2026-12-11 17:17:16,387 INFO pipeline: Run 8 started
+2026-12-11 17:17:16,472 INFO extract: Extracted 104 products records
+2026-12-11 17:17:16,508 INFO extract: Extracted 54 customers records
+2026-12-11 17:17:16,579 INFO extract: Extracted 54 carts records
+2026-12-11 17:17:16,773 INFO transform: Transform finished: {'products': {'valid': 100, 'rejected': 4}, 'customers': {'valid': 51, 'rejected': 3}, 'carts': {'valid': 50, 'rejected': 4}}
+2026-12-11 17:17:16,804 INFO load: Loaded products: {'inserted': 0, 'updated': 0, 'unchanged': 100}
+2026-12-11 17:17:16,830 INFO load: Loaded customers: {'inserted': 0, 'updated': 0, 'unchanged': 51}
+2026-12-11 17:17:16,845 INFO load: Loaded carts: {'inserted': 0, 'updated': 0, 'unchanged': 50}
+2026-12-11 17:17:16,863 INFO load: Loaded cart_items: {'inserted': 0, 'updated': 0, 'unchanged': 126}
+2026-12-11 17:17:16,881 INFO pipeline: Run 8 finished: PARTIAL_SUCCESS
+2026-12-11 17:25:11,471 INFO pipeline: Run 9 created (INCREMENTAL)
+2026-12-11 17:25:11,485 INFO pipeline: Run 9 started
+2026-12-11 17:25:13,855 WARNING extract: Attempt 1 of 3 failed for products: HTTPConnectionPool(host='127.0.0.1', port=8001): Max retries exceeded with url: /products?skip=0&limit=20 (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8001): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-12-11 17:25:16,887 WARNING extract: Attempt 2 of 3 failed for products: HTTPConnectionPool(host='127.0.0.1', port=8001): Max retries exceeded with url: /products?skip=0&limit=20 (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8001): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-12-11 17:25:20,932 WARNING extract: Attempt 3 of 3 failed for products: HTTPConnectionPool(host='127.0.0.1', port=8001): Max retries exceeded with url: /products?skip=0&limit=20 (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8001): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-12-11 17:25:20,932 ERROR pipeline: Run 9 failed: Could not get products after 3 attempts
+2026-12-11 17:25:20,939 INFO pipeline: Run 9 finished: FAILED
+2026-12-11 17:26:32,334 INFO pipeline: Run 11 created (INCREMENTAL)
+2026-12-11 17:26:32,440 INFO pipeline: Run 11 started
+2026-12-11 17:26:34,501 WARNING extract: Attempt 1 of 3 failed for products: HTTPConnectionPool(host='127.0.0.1', port=8001): Max retries exceeded with url: /products?skip=0&limit=20 (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8001): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-12-11 17:26:37,558 WARNING extract: Attempt 2 of 3 failed for products: HTTPConnectionPool(host='127.0.0.1', port=8001): Max retries exceeded with url: /products?skip=0&limit=20 (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8001): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-12-11 17:26:41,854 WARNING extract: Attempt 3 of 3 failed for products: HTTPConnectionPool(host='127.0.0.1', port=8001): Max retries exceeded with url: /products?skip=0&limit=20 (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8001): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-12-11 17:26:41,855 ERROR pipeline: Run 11 failed: Could not get products after 3 attempts
+2026-12-11 17:26:41,866 INFO pipeline: Run 11 finished: FAILED
