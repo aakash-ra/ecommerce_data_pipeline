@@ -1,0 +1,1041 @@
+[
+  {
+    "id": 1,
+    "name": "Allen Solly Casual Sneakers",
+    "category": "clothing",
+    "brand": "Allen Solly",
+    "price": 131.26,
+    "discount_percentage": 14.86,
+    "rating": 2.8,
+    "stock": 97
+  },
+  {
+    "id": 2,
+    "name": "Logitech Cotton Shirt",
+    "category": "clothing",
+    "brand": "Logitech",
+    "price": 19.03,
+    "discount_percentage": 25.07,
+    "rating": 2.7,
+    "stock": 0
+  },
+  {
+    "id": 3,
+    "name": "Roadster Bookshelf",
+    "category": "office_setup",
+    "brand": "Roadster",
+    "price": 297.62,
+    "discount_percentage": 3.07,
+    "rating": 2.3,
+    "stock": 5
+  },
+  {
+    "id": 4,
+    "name": "Levi's Storage Container",
+    "category": "home_kitchen",
+    "brand": "Levi's",
+    "price": 469.88,
+    "discount_percentage": 11.44,
+    "rating": 1.9,
+    "stock": 108
+  },
+  {
+    "id": 5,
+    "name": "Roadster Storage Container",
+    "category": "home_kitchen",
+    "brand": "Roadster",
+    "price": 383.03,
+    "discount_percentage": 28.18,
+    "rating": 3.2,
+    "stock": 88
+  },
+  {
+    "id": 6,
+    "name": "Logitech Slim Fit Jeans",
+    "category": "clothing",
+    "brand": "Logitech",
+    "price": 476.36,
+    "discount_percentage": 27.8,
+    "rating": 2.7,
+    "stock": 142
+  },
+  {
+    "id": 7,
+    "name": "Decathlon Non-Stick Pan",
+    "category": "home_kitchen",
+    "brand": "Decathlon",
+    "price": 64.84,
+    "discount_percentage": 9.98,
+    "rating": 3.9,
+    "stock": 128
+  },
+  {
+    "id": 8,
+    "name": "Roadster Bag",
+    "category": "office_setup",
+    "brand": "Roadster",
+    "price": 155.17,
+    "discount_percentage": 17.63,
+    "rating": 4.5,
+    "stock": 129
+  },
+  {
+    "id": 9,
+    "name": "Levi's Bag",
+    "category": "office_setup",
+    "brand": "Levi's",
+    "price": 242.71,
+    "discount_percentage": 22.31,
+    "rating": 2.6,
+    "stock": 44
+  },
+  {
+    "id": 10,
+    "name": "Nivia Cycle",
+    "category": "gym_fit",
+    "brand": "Nivia",
+    "price": 47.8,
+    "discount_percentage": 19.91,
+    "rating": 1.4,
+    "stock": 41
+  },
+  {
+    "id": 11,
+    "name": "Nivia Laptop Stand",
+    "category": "electronics",
+    "brand": "Nivia",
+    "price": 247.4,
+    "discount_percentage": 0.89,
+    "rating": 1.2,
+    "stock": 148
+  },
+  {
+    "id": 12,
+    "name": "Peter England Desk",
+    "category": "office_setup",
+    "brand": "Peter England",
+    "price": 253.61,
+    "discount_percentage": 29.46,
+    "rating": 4.1,
+    "stock": 138
+  },
+  {
+    "id": 13,
+    "name": "Puma Wireless Mouse",
+    "category": "electronics",
+    "brand": "Puma",
+    "price": 259.32,
+    "discount_percentage": 28.57,
+    "rating": 3.3,
+    "stock": 117
+  },
+  {
+    "id": 14,
+    "name": "Levi's Cycle",
+    "category": "gym_fit",
+    "brand": "Levi's",
+    "price": 194.93,
+    "discount_percentage": 25.71,
+    "rating": 4.8,
+    "stock": 131
+  },
+  {
+    "id": 15,
+    "name": "Samsung Casual Sneakers",
+    "category": "clothing",
+    "brand": "Samsung",
+    "price": 106.72,
+    "discount_percentage": 28.49,
+    "rating": 2.9,
+    "stock": 93
+  },
+  {
+    "id": 16,
+    "name": "Roadster Smartwatch",
+    "category": "electronics",
+    "brand": "Roadster",
+    "price": 470.8,
+    "discount_percentage": 12.4,
+    "rating": 4.3,
+    "stock": 106
+  },
+  {
+    "id": 17,
+    "name": "Samsung Yoga Mat",
+    "category": "gym_fit",
+    "brand": "Samsung",
+    "price": 272.35,
+    "discount_percentage": 23.59,
+    "rating": 2.3,
+    "stock": 7
+  },
+  {
+    "id": 18,
+    "name": "Samsung Slim Fit Jeans",
+    "category": "clothing",
+    "brand": "Samsung",
+    "price": 294.31,
+    "discount_percentage": 25.83,
+    "rating": 4.2,
+    "stock": 65
+  },
+  {
+    "id": 19,
+    "name": "Allen Solly Pressure Cooker",
+    "category": "home_kitchen",
+    "brand": "Allen Solly",
+    "price": 434.7,
+    "discount_percentage": 13.59,
+    "rating": 4.0,
+    "stock": 71
+  },
+  {
+    "id": 20,
+    "name": "Allen Solly Hoodie",
+    "category": "clothing",
+    "brand": "Allen Solly",
+    "price": 399.66,
+    "discount_percentage": 5.54,
+    "rating": 2.2,
+    "stock": 42
+  },
+  {
+    "id": 21,
+    "name": "Samsung Hoodie",
+    "category": "clothing",
+    "brand": "Samsung",
+    "price": 476.22,
+    "discount_percentage": 19.7,
+    "rating": 3.6,
+    "stock": 75
+  },
+  {
+    "id": 22,
+    "name": "Logitech Bookshelf",
+    "category": "office_setup",
+    "brand": "Logitech",
+    "price": 239.52,
+    "discount_percentage": 0.71,
+    "rating": 2.5,
+    "stock": 107
+  },
+  {
+    "id": 23,
+    "name": "Allen Solly Hoodie",
+    "category": "clothing",
+    "brand": "Allen Solly",
+    "price": 130.46,
+    "discount_percentage": 21.9,
+    "rating": 4.9,
+    "stock": 110
+  },
+  {
+    "id": 24,
+    "name": "Levi's Non-Stick Pan",
+    "category": "home_kitchen",
+    "brand": "Levi's",
+    "price": 201.67,
+    "discount_percentage": 1.06,
+    "rating": 4.8,
+    "stock": 114
+  },
+  {
+    "id": 25,
+    "name": "Samsung Laptop Stand",
+    "category": "electronics",
+    "brand": "Samsung",
+    "price": 416.96,
+    "discount_percentage": 29.31,
+    "rating": 3.5,
+    "stock": 132
+  },
+  {
+    "id": 26,
+    "name": "Samsung Desk",
+    "category": "office_setup",
+    "brand": "Samsung",
+    "price": 326.01,
+    "discount_percentage": 11.85,
+    "rating": 3.3,
+    "stock": 82
+  },
+  {
+    "id": 27,
+    "name": "Decathlon Chair",
+    "category": "office_setup",
+    "brand": "Decathlon",
+    "price": 67.21,
+    "discount_percentage": 6.36,
+    "rating": 1.2,
+    "stock": 18
+  },
+  {
+    "id": 28,
+    "name": "Decathlon Water Bottle",
+    "category": "home_kitchen",
+    "brand": "Decathlon",
+    "price": 373.2,
+    "discount_percentage": 12.49,
+    "rating": 2.0,
+    "stock": 2
+  },
+  {
+    "id": 29,
+    "name": "Roadster Bluetooth Earbuds",
+    "category": "electronics",
+    "brand": "Roadster",
+    "price": 481.29,
+    "discount_percentage": 17.11,
+    "rating": 1.7,
+    "stock": 130
+  },
+  {
+    "id": 30,
+    "name": "Roadster Dinner Set",
+    "category": "home_kitchen",
+    "brand": "Roadster",
+    "price": 176.73,
+    "discount_percentage": 6.17,
+    "rating": 3.7,
+    "stock": 110
+  },
+  {
+    "id": 31,
+    "name": "Logitech Wireless Mouse",
+    "category": "electronics",
+    "brand": "Logitech",
+    "price": 56.69,
+    "discount_percentage": 19.98,
+    "rating": 2.2,
+    "stock": 127
+  },
+  {
+    "id": 32,
+    "name": "Puma Water Bottle",
+    "category": "home_kitchen",
+    "brand": "Puma",
+    "price": 450.34,
+    "discount_percentage": 0.54,
+    "rating": 1.8,
+    "stock": 83
+  },
+  {
+    "id": 33,
+    "name": "Nivia Wireless Mouse",
+    "category": "electronics",
+    "brand": "Nivia",
+    "price": 217.47,
+    "discount_percentage": 8.0,
+    "rating": 1.4,
+    "stock": 97
+  },
+  {
+    "id": 34,
+    "name": "Samsung USB Cable",
+    "category": "electronics",
+    "brand": "Samsung",
+    "price": 244.83,
+    "discount_percentage": 29.57,
+    "rating": 1.9,
+    "stock": 10
+  },
+  {
+    "id": 35,
+    "name": "Peter England Non-Stick Pan",
+    "category": "home_kitchen",
+    "brand": "Peter England",
+    "price": 87.44,
+    "discount_percentage": 16.15,
+    "rating": 2.1,
+    "stock": 85
+  },
+  {
+    "id": 36,
+    "name": "Decathlon Smartwatch",
+    "category": "electronics",
+    "brand": "Decathlon",
+    "price": 187.21,
+    "discount_percentage": 10.21,
+    "rating": 2.2,
+    "stock": 125
+  },
+  {
+    "id": 37,
+    "name": "Samsung Casual Sneakers",
+    "category": "clothing",
+    "brand": "Samsung",
+    "price": 386.28,
+    "discount_percentage": 9.62,
+    "rating": 2.6,
+    "stock": 97
+  },
+  {
+    "id": 38,
+    "name": "Nivia Slim Fit Jeans",
+    "category": "clothing",
+    "brand": "Nivia",
+    "price": 61.77,
+    "discount_percentage": 17.62,
+    "rating": 4.7,
+    "stock": 19
+  },
+  {
+    "id": 39,
+    "name": "Roadster Smartwatch",
+    "category": "electronics",
+    "brand": "Roadster",
+    "price": 285.15,
+    "discount_percentage": 28.57,
+    "rating": 2.5,
+    "stock": 75
+  },
+  {
+    "id": 40,
+    "name": "Allen Solly Smartwatch",
+    "category": "electronics",
+    "brand": "Allen Solly",
+    "price": 231.6,
+    "discount_percentage": 8.32,
+    "rating": 4.1,
+    "stock": 75
+  },
+  {
+    "id": 41,
+    "name": "Levi's Storage Container",
+    "category": "home_kitchen",
+    "brand": "Levi's",
+    "price": 50.38,
+    "discount_percentage": 3.45,
+    "rating": 4.5,
+    "stock": 10
+  },
+  {
+    "id": 42,
+    "name": "Puma Slim Fit Jeans",
+    "category": "clothing",
+    "brand": "Puma",
+    "price": 85.2,
+    "discount_percentage": 13.53,
+    "rating": 3.7,
+    "stock": 40
+  },
+  {
+    "id": 43,
+    "name": "Puma Dinner Set",
+    "category": "home_kitchen",
+    "brand": "Puma",
+    "price": 404.21,
+    "discount_percentage": 16.29,
+    "rating": 4.3,
+    "stock": 140
+  },
+  {
+    "id": 44,
+    "name": "Nivia Gym Gloves",
+    "category": "gym_fit",
+    "brand": "Nivia",
+    "price": 54.56,
+    "discount_percentage": 19.56,
+    "rating": 1.2,
+    "stock": 2
+  },
+  {
+    "id": 45,
+    "name": "Nivia Cycle",
+    "category": "gym_fit",
+    "brand": "Nivia",
+    "price": 227.67,
+    "discount_percentage": 9.4,
+    "rating": 1.3,
+    "stock": 81
+  },
+  {
+    "id": 46,
+    "name": "Allen Solly Laptop Stand",
+    "category": "electronics",
+    "brand": "Allen Solly",
+    "price": 128.78,
+    "discount_percentage": 23.55,
+    "rating": 4.1,
+    "stock": 138
+  },
+  {
+    "id": 47,
+    "name": "Decathlon Bookshelf",
+    "category": "office_setup",
+    "brand": "Decathlon",
+    "price": 95.7,
+    "discount_percentage": 6.24,
+    "rating": 1.8,
+    "stock": 92
+  },
+  {
+    "id": 48,
+    "name": "Allen Solly Water Bottle",
+    "category": "home_kitchen",
+    "brand": "Allen Solly",
+    "price": 491.77,
+    "discount_percentage": 13.44,
+    "rating": 3.6,
+    "stock": 86
+  },
+  {
+    "id": 49,
+    "name": "Decathlon Track Pants",
+    "category": "clothing",
+    "brand": "Decathlon",
+    "price": 25.32,
+    "discount_percentage": 5.6,
+    "rating": 4.2,
+    "stock": 148
+  },
+  {
+    "id": 50,
+    "name": "Nivia Dumbbells",
+    "category": "gym_fit",
+    "brand": "Nivia",
+    "price": 54.97,
+    "discount_percentage": 18.34,
+    "rating": 4.2,
+    "stock": 23
+  },
+  {
+    "id": 51,
+    "name": "Levi's Slim Fit Jeans",
+    "category": "clothing",
+    "brand": "Levi's",
+    "price": 405.09,
+    "discount_percentage": 12.05,
+    "rating": 2.1,
+    "stock": 18
+  },
+  {
+    "id": 52,
+    "name": "Levi's Pressure Cooker",
+    "category": "home_kitchen",
+    "brand": "Levi's",
+    "price": 148.96,
+    "discount_percentage": 23.77,
+    "rating": 3.0,
+    "stock": 39
+  },
+  {
+    "id": 53,
+    "name": "Nivia Storage Container",
+    "category": "home_kitchen",
+    "brand": "Nivia",
+    "price": 43.17,
+    "discount_percentage": 28.48,
+    "rating": 1.7,
+    "stock": 38
+  },
+  {
+    "id": 54,
+    "name": "Decathlon Hoodie",
+    "category": "clothing",
+    "brand": "Decathlon",
+    "price": 57.9,
+    "discount_percentage": 15.43,
+    "rating": 4.7,
+    "stock": 75
+  },
+  {
+    "id": 55,
+    "name": "Peter England Slim Fit Jeans",
+    "category": "clothing",
+    "brand": "Peter England",
+    "price": 275.02,
+    "discount_percentage": 21.68,
+    "rating": 4.1,
+    "stock": 141
+  },
+  {
+    "id": 56,
+    "name": "Decathlon Slim Fit Jeans",
+    "category": "clothing",
+    "brand": "Decathlon",
+    "price": 219.16,
+    "discount_percentage": 4.74,
+    "rating": 3.9,
+    "stock": 63
+  },
+  {
+    "id": 57,
+    "name": "Logitech Yoga Mat",
+    "category": "gym_fit",
+    "brand": "Logitech",
+    "price": 405.09,
+    "discount_percentage": 16.48,
+    "rating": 3.2,
+    "stock": 137
+  },
+  {
+    "id": 58,
+    "name": "Puma Chair",
+    "category": "office_setup",
+    "brand": "Puma",
+    "price": 418.96,
+    "discount_percentage": 5.15,
+    "rating": 2.9,
+    "stock": 106
+  },
+  {
+    "id": 59,
+    "name": "Levi's Bluetooth Earbuds",
+    "category": "electronics",
+    "brand": "Levi's",
+    "price": 347.39,
+    "discount_percentage": 17.4,
+    "rating": 3.4,
+    "stock": 35
+  },
+  {
+    "id": 60,
+    "name": "Puma Treadmills",
+    "category": "gym_fit",
+    "brand": "Puma",
+    "price": 284.22,
+    "discount_percentage": 5.17,
+    "rating": 1.4,
+    "stock": 124
+  },
+  {
+    "id": 61,
+    "name": "Samsung Non-Stick Pan",
+    "category": "home_kitchen",
+    "brand": "Samsung",
+    "price": 162.03,
+    "discount_percentage": 26.79,
+    "rating": 4.7,
+    "stock": 57
+  },
+  {
+    "id": 62,
+    "name": "Logitech Hoodie",
+    "category": "clothing",
+    "brand": "Logitech",
+    "price": 345.04,
+    "discount_percentage": 28.7,
+    "rating": 3.9,
+    "stock": 86
+  },
+  {
+    "id": 63,
+    "name": "Decathlon Smartwatch",
+    "category": "electronics",
+    "brand": "Decathlon",
+    "price": 486.32,
+    "discount_percentage": 6.58,
+    "rating": 4.7,
+    "stock": 130
+  },
+  {
+    "id": 64,
+    "name": "Samsung Dumbbells",
+    "category": "gym_fit",
+    "brand": "Samsung",
+    "price": 384.18,
+    "discount_percentage": 26.49,
+    "rating": 2.2,
+    "stock": 76
+  },
+  {
+    "id": 65,
+    "name": "Peter England USB Cable",
+    "category": "electronics",
+    "brand": "Peter England",
+    "price": 352.13,
+    "discount_percentage": 22.09,
+    "rating": 3.4,
+    "stock": 31
+  },
+  {
+    "id": 66,
+    "name": "Puma Smartwatch",
+    "category": "electronics",
+    "brand": "Puma",
+    "price": 92.26,
+    "discount_percentage": 7.52,
+    "rating": 1.9,
+    "stock": 145
+  },
+  {
+    "id": 67,
+    "name": "Puma Dinner Set",
+    "category": "home_kitchen",
+    "brand": "Puma",
+    "price": 359.99,
+    "discount_percentage": 10.44,
+    "rating": 3.1,
+    "stock": 42
+  },
+  {
+    "id": 68,
+    "name": "Samsung Bluetooth Earbuds",
+    "category": "electronics",
+    "brand": "Samsung",
+    "price": 490.7,
+    "discount_percentage": 24.24,
+    "rating": 3.5,
+    "stock": 68
+  },
+  {
+    "id": 69,
+    "name": "Allen Solly Non-Stick Pan",
+    "category": "home_kitchen",
+    "brand": "Allen Solly",
+    "price": 225.3,
+    "discount_percentage": 27.73,
+    "rating": 4.9,
+    "stock": 97
+  },
+  {
+    "id": 70,
+    "name": "Peter England Lamp",
+    "category": "office_setup",
+    "brand": "Peter England",
+    "price": 455.49,
+    "discount_percentage": 13.14,
+    "rating": 3.5,
+    "stock": 124
+  },
+  {
+    "id": 71,
+    "name": "Puma Cotton Shirt",
+    "category": "clothing",
+    "brand": "Puma",
+    "price": 302.34,
+    "discount_percentage": 12.25,
+    "rating": 1.5,
+    "stock": 75
+  },
+  {
+    "id": 72,
+    "name": "Puma Dumbbells",
+    "category": "gym_fit",
+    "brand": "Puma",
+    "price": 376.04,
+    "discount_percentage": 0.12,
+    "rating": 1.8,
+    "stock": 112
+  },
+  {
+    "id": 73,
+    "name": "Levi's Bluetooth Earbuds",
+    "category": "electronics",
+    "brand": "Levi's",
+    "price": 315.63,
+    "discount_percentage": 18.17,
+    "rating": 4.3,
+    "stock": 52
+  },
+  {
+    "id": 74,
+    "name": "Peter England Hoodie",
+    "category": "clothing",
+    "brand": "Peter England",
+    "price": 273.46,
+    "discount_percentage": 8.2,
+    "rating": 3.3,
+    "stock": 64
+  },
+  {
+    "id": 75,
+    "name": "Samsung Desk",
+    "category": "office_setup",
+    "brand": "Samsung",
+    "price": 181.69,
+    "discount_percentage": 12.6,
+    "rating": 1.5,
+    "stock": 53
+  },
+  {
+    "id": 76,
+    "name": "Roadster Laptop Stand",
+    "category": "electronics",
+    "brand": "Roadster",
+    "price": 145.6,
+    "discount_percentage": 3.24,
+    "rating": 4.2,
+    "stock": 30
+  },
+  {
+    "id": 77,
+    "name": "Samsung Bluetooth Earbuds",
+    "category": "electronics",
+    "brand": "Samsung",
+    "price": 151.72,
+    "discount_percentage": 20.22,
+    "rating": 3.9,
+    "stock": 34
+  },
+  {
+    "id": 78,
+    "name": "Nivia Storage Container",
+    "category": "home_kitchen",
+    "brand": "Nivia",
+    "price": 288.43,
+    "discount_percentage": 9.34,
+    "rating": 3.0,
+    "stock": 91
+  },
+  {
+    "id": 79,
+    "name": "Levi's USB Cable",
+    "category": "electronics",
+    "brand": "Levi's",
+    "price": 66.33,
+    "discount_percentage": 21.54,
+    "rating": 2.4,
+    "stock": 138
+  },
+  {
+    "id": 80,
+    "name": "Logitech Bookshelf",
+    "category": "office_setup",
+    "brand": "Logitech",
+    "price": 60.98,
+    "discount_percentage": 27.53,
+    "rating": 2.5,
+    "stock": 142
+  },
+  {
+    "id": 81,
+    "name": "Samsung Water Bottle",
+    "category": "home_kitchen",
+    "brand": "Samsung",
+    "price": 103.45,
+    "discount_percentage": 27.7,
+    "rating": 3.4,
+    "stock": 132
+  },
+  {
+    "id": 82,
+    "name": "Peter England Bookshelf",
+    "category": "office_setup",
+    "brand": "Peter England",
+    "price": 227.45,
+    "discount_percentage": 20.07,
+    "rating": 1.8,
+    "stock": 134
+  },
+  {
+    "id": 83,
+    "name": "Puma Dinner Set",
+    "category": "home_kitchen",
+    "brand": "Puma",
+    "price": 485.3,
+    "discount_percentage": 10.08,
+    "rating": 3.5,
+    "stock": 17
+  },
+  {
+    "id": 84,
+    "name": "Decathlon Desk",
+    "category": "office_setup",
+    "brand": "Decathlon",
+    "price": 316.69,
+    "discount_percentage": 12.21,
+    "rating": 3.5,
+    "stock": 101
+  },
+  {
+    "id": 85,
+    "name": "Allen Solly Dumbbells",
+    "category": "gym_fit",
+    "brand": "Allen Solly",
+    "price": 408.59,
+    "discount_percentage": 18.16,
+    "rating": 2.4,
+    "stock": 67
+  },
+  {
+    "id": 86,
+    "name": "Decathlon Bag",
+    "category": "office_setup",
+    "brand": "Decathlon",
+    "price": 80.27,
+    "discount_percentage": 24.99,
+    "rating": 2.9,
+    "stock": 119
+  },
+  {
+    "id": 87,
+    "name": "Decathlon Bluetooth Earbuds",
+    "category": "electronics",
+    "brand": "Decathlon",
+    "price": 257.59,
+    "discount_percentage": 22.34,
+    "rating": 2.7,
+    "stock": 90
+  },
+  {
+    "id": 88,
+    "name": "Levi's Dinner Set",
+    "category": "home_kitchen",
+    "brand": "Levi's",
+    "price": 86.25,
+    "discount_percentage": 21.31,
+    "rating": 1.6,
+    "stock": 23
+  },
+  {
+    "id": 89,
+    "name": "Decathlon Bookshelf",
+    "category": "office_setup",
+    "brand": "Decathlon",
+    "price": 108.4,
+    "discount_percentage": 6.23,
+    "rating": 4.5,
+    "stock": 68
+  },
+  {
+    "id": 90,
+    "name": "Samsung Pressure Cooker",
+    "category": "home_kitchen",
+    "brand": "Samsung",
+    "price": 331.1,
+    "discount_percentage": 14.04,
+    "rating": 3.2,
+    "stock": 12
+  },
+  {
+    "id": 91,
+    "name": "Samsung Hoodie",
+    "category": "clothing",
+    "brand": "Samsung",
+    "price": 138.53,
+    "discount_percentage": 18.29,
+    "rating": 1.9,
+    "stock": 143
+  },
+  {
+    "id": 92,
+    "name": "Logitech Desk",
+    "category": "office_setup",
+    "brand": "Logitech",
+    "price": 395.93,
+    "discount_percentage": 26.0,
+    "rating": 2.3,
+    "stock": 56
+  },
+  {
+    "id": 93,
+    "name": "Roadster Cycle",
+    "category": "gym_fit",
+    "brand": "Roadster",
+    "price": 422.68,
+    "discount_percentage": 0.92,
+    "rating": 4.6,
+    "stock": 103
+  },
+  {
+    "id": 94,
+    "name": "Roadster Gym Gloves",
+    "category": "gym_fit",
+    "brand": "Roadster",
+    "price": 393.78,
+    "discount_percentage": 5.7,
+    "rating": 3.5,
+    "stock": 42
+  },
+  {
+    "id": 95,
+    "name": "Peter England Laptop Stand",
+    "category": "electronics",
+    "brand": "Peter England",
+    "price": 305.1,
+    "discount_percentage": 7.86,
+    "rating": 3.1,
+    "stock": 35
+  },
+  {
+    "id": 96,
+    "name": "Nivia Track Pants",
+    "category": "clothing",
+    "brand": "Nivia",
+    "price": 158.33,
+    "discount_percentage": 12.02,
+    "rating": 1.5,
+    "stock": 52
+  },
+  {
+    "id": 97,
+    "name": "Allen Solly Yoga Mat",
+    "category": "gym_fit",
+    "brand": "Allen Solly",
+    "price": 117.67,
+    "discount_percentage": 9.64,
+    "rating": 4.7,
+    "stock": 47
+  },
+  {
+    "id": 98,
+    "name": "Levi's Pressure Cooker",
+    "category": "home_kitchen",
+    "brand": "Levi's",
+    "price": 444.99,
+    "discount_percentage": 6.5,
+    "rating": 1.1,
+    "stock": 135
+  },
+  {
+    "id": 99,
+    "name": "Nivia Laptop Stand",
+    "category": "electronics",
+    "brand": "Nivia",
+    "price": 333.15,
+    "discount_percentage": 8.24,
+    "rating": 3.5,
+    "stock": 44
+  },
+  {
+    "id": 100,
+    "name": "Puma Non-Stick Pan",
+    "category": "home_kitchen",
+    "brand": "Puma",
+    "price": 120.44,
+    "discount_percentage": 13.49,
+    "rating": 4.0,
+    "stock": 59
+  },
+  {
+    "id": 5,
+    "name": "Roadster Storage Container",
+    "category": "home_kitchen",
+    "brand": "Roadster",
+    "price": 383.03,
+    "discount_percentage": 28.18,
+    "rating": 3.2,
+    "stock": 88
+  },
+  {
+    "id": 101,
+    "name": "Broken Desk Lamp",
+    "category": "office_setup",
+    "brand": "Logitech",
+    "price": -50.0,
+    "discount_percentage": 10,
+    "rating": 4.0,
+    "stock": 20
+  },
+  {
+    "id": 102,
+    "category": "clothing",
+    "brand": "Puma",
+    "price": 99.0,
+    "discount_percentage": 5,
+    "rating": 3.5,
+    "stock": 8
+  },
+  {
+    "id": 103,
+    "name": "Mystery Cable",
+    "category": "electronics",
+    "brand": "Samsung",
+    "price": "free",
+    "discount_percentage": 0,
+    "rating": 3.0,
+    "stock": 30
+  }
+]
