@@ -1,7 +1,9 @@
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
+from app.security import require_api_key
 from app.services.query_service import fetch_all, fetch_one
 from etl.pipeline import AlreadyRunningError, create_run, run_pipeline
-router = APIRouter(prefix="/pipeline", tags=["pipeline"])
+
+router = APIRouter(prefix="/pipeline", tags=["pipeline"], dependencies=[Depends(require_api_key)])
 
 RUN_COLUMNS = ("run_id, status, load_type, source, started_at, ended_at, duration_seconds, " "extracted_count, valid_count, rejected_count, inserted_count, " "updated_count, unchanged_count, deleted_count, error_message, " "heartbeat_at, load_committed_at, raw_folder, processed_folder, rejected_folder")
 
