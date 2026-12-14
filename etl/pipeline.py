@@ -1,16 +1,16 @@
-import json
 import threading
 from datetime import datetime
 from pathlib import Path
 from sqlalchemy import text
 from sqlalchemy.engine import Connection
 from sqlalchemy.exc import IntegrityError
-from app.config import (BASE_DIR, HEARTBEAT_INTERVAL_SECONDS, HEARTBEAT_STALE_SECONDS, PIPELINE_TIMEOUT_MINUTES, PROCESSED_DATA_DIR, RAW_DATA_DIR, REJECTED_DATA_DIR, SOURCE_API_URL)
+from app.config import (BASE_DIR, HEARTBEAT_INTERVAL_SECONDS, HEARTBEAT_STALE_SECONDS,PIPELINE_TIMEOUT_MINUTES, PROCESSED_DATA_DIR, RAW_DATA_DIR,REJECTED_DATA_DIR, SOURCE_API_URL)
 from app.database import create_tables, engine
 from app.utils.logger import get_logger
 from etl.extract import ExtractError, extract_all
 from etl.files import run_folder_name
 from etl.load import load_all
+from etl.rejected import prepare_rejected_rows
 from etl.transform import transform_all
 
 logger = get_logger("pipeline")
@@ -61,14 +61,15 @@ def recover_abandoned_runs() -> None:
                 logger.warning("Run %s marked as abandoned", row.run_id)
             connection.commit()
         finally:
-            connection.rollback()  # clears a failed UPDATE, so unlock can still work
+            connection.rollback()
             unlock(connection)
 
 
 def beat(run_id: int) -> None:
     with engine.begin() as connection:
         connection.execute(text(
-            "UPDATE pipeline_runs SET heartbeat_at = CURRENT_TIMESTAMP WHERE run_id = :run_id"),{"run_id": run_id})
+            "UPDATE pipeline_runs SET heartbeat_at = CURRENT_TIMESTAMP WHERE run_id = :run_id"),
+            {"run_id": run_id})
 
 
 def keep_beating(run_id: int, stop_signal: threading.Event) -> None:
@@ -110,7 +111,7 @@ def update_run(run_id: int, **fields: object) -> None:
 def save_rejected(run_id: int, rejected: list) -> None:
     if not rejected:
         return
-    rows = [{"run_id": run_id, "entity": item["entity"],"record_id": str(item["record_id"]), "reason": item["reason"],"raw_record": json.dumps(item["record"])} for item in rejected]
+    rows = prepare_rejected_rows(run_id, rejected)
     with engine.begin() as connection:
         connection.execute(text(
             "INSERT INTO rejected_records (run_id, entity, record_id, reason, raw_record) " "VALUES (:run_id, :entity, :record_id, :reason, CAST(:raw_record AS JSONB))"), rows)
@@ -174,7 +175,8 @@ def run_pipeline(run_id: int, load_type: str) -> str:
     with engine.connect() as lock_connection:
         if not try_lock(lock_connection):
             logger.error("Run %s could not start: another pipeline holds the lock", run_id)
-            update_run(run_id, status="FAILED", ended_at=datetime.now(),error_message="Another pipeline run holds the lock")
+            update_run(run_id, status="FAILED", ended_at=datetime.now(),
+                       error_message="Another pipeline run holds the lock")
             return "FAILED"
         stop_signal = threading.Event()
         helper = threading.Thread(target=keep_beating, args=(run_id, stop_signal), daemon=True)
