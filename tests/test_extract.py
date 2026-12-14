@@ -1,5 +1,6 @@
+from datetime import date
 import json
-from datetime import datetime
+from datetime import date, datetime
 import pytest
 import requests
 from etl import extract
@@ -137,11 +138,9 @@ def test_pagination_collects_all_pages(monkeypatch):
     assert skips == [0, 2, 4]
 
 
-def test_save_raw_writes_file(monkeypatch, tmp_path):
-    monkeypatch.setattr(extract, "RAW_DATA_DIR", tmp_path)
-    extract.save_raw("products", [{"id": 1}], 1, datetime(2026, 12, 11, 10, 0))
-    path = tmp_path / "2026-12-11" / "products.json"
-    content = json.loads(path.read_text(encoding="utf-8"))
+def test_save_raw_writes_file(tmp_path):
+    extract.save_raw("products", [{"id": 1}], 1, datetime(2026, 12, 11, 10, 0), tmp_path)
+    content = json.loads((tmp_path / "products.json").read_text(encoding="utf-8"))
     assert content["endpoint"] == "products"
     assert content["total"] == 1
     assert content["records"] == [{"id": 1}]
@@ -155,9 +154,9 @@ def test_extract_all_returns_records_and_counts(monkeypatch, tmp_path):
         return FakeResponse(200, make_page(endpoint, [{"id": 1}, {"id": 2}], 2))
 
     monkeypatch.setattr(extract.requests, "get", fake_get)
-    extracted, summary = extract.extract_all()
+    extracted, summary = extract.extract_all(101, date(2026, 12, 11))
     assert summary["products"]["count"] == 2
     assert summary["customers"]["count"] == 2
     assert summary["carts"]["count"] == 2
     assert "extracted_at" in summary["products"]
-    assert len(list(tmp_path.glob("*/products.json"))) == 1
+    assert len(list(tmp_path.glob("2026-12-11/run_101/products.json"))) == 1

@@ -4,8 +4,9 @@ import re
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 import pandas as pd
-from app.config import PROCESSED_DATA_DIR, RAW_DATA_DIR, REJECTED_DATA_DIR
+from app.config import PROCESSED_DATA_DIR, REJECTED_DATA_DIR
 from app.utils.logger import get_logger
+from etl.files import create_run_folder
 
 logger = get_logger("transform")
 
@@ -163,12 +164,6 @@ def transform_products(raw_products: list) -> tuple[pd.DataFrame, list]:
     return products, rejected
 
 
-def load_raw(entity: str) -> list:
-    path = RAW_DATA_DIR / date.today().isoformat() / (entity + ".json")
-    with open(path, encoding="utf-8") as file:
-        return json.load(file)["records"]
-
-
 def clean_text(value: object) -> str | None:
     if is_missing(value):
         return None
@@ -304,8 +299,7 @@ def check_cart(record: object, valid_customer_ids: set, valid_product_ids: set) 
     return None
 
 
-def transform_carts(raw_carts: list, customers: pd.DataFrame,
-                    products: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, list]:
+def transform_carts(raw_carts: list, customers: pd.DataFrame,products: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, list]:
     valid_customer_ids = set(customers["customer_id"])
     valid_product_ids = set(products["product_id"])
     carts = []
@@ -345,21 +339,18 @@ def transform_carts(raw_carts: list, customers: pd.DataFrame,
     return carts_table, items_table, rejected
 
 
-def save_outputs(tables: dict, rejected: list) -> None:
-    today = date.today().isoformat()
-    processed_folder = PROCESSED_DATA_DIR / today
-    processed_folder.mkdir(parents=True, exist_ok=True)
+def save_outputs(tables: dict, rejected: list, run_id: int, run_date: date) -> None:
+    processed_folder = create_run_folder(PROCESSED_DATA_DIR, run_date, run_id)
     for name, table in tables.items():
         table.to_csv(processed_folder / (name + ".csv"), index=False)
         table.to_parquet(processed_folder / (name + ".parquet"), index=False)
 
-    rejected_folder = REJECTED_DATA_DIR / today
-    rejected_folder.mkdir(parents=True, exist_ok=True)
+    rejected_folder = create_run_folder(REJECTED_DATA_DIR, run_date, run_id)
     with open(rejected_folder / "rejected_records.json", "w", encoding="utf-8") as file:
         json.dump(rejected, file, indent=2)
 
 
-def transform_all(extracted: dict) -> tuple[dict, list, dict]:
+def transform_all(extracted: dict, run_id: int, run_date: date) -> tuple[dict, list, dict]:
     products, rejected_products = transform_products(extracted["products"])
     customers, rejected_customers = transform_customers(extracted["customers"])
     carts, cart_items, rejected_carts = transform_carts(extracted["carts"], customers, products)
@@ -372,18 +363,6 @@ def transform_all(extracted: dict) -> tuple[dict, list, dict]:
         "customers": {"valid": len(customers), "rejected": len(rejected_customers)},
         "carts": {"valid": len(carts), "rejected": len(rejected_carts)},
     }
-    save_outputs(tables, rejected)
+    save_outputs(tables, rejected, run_id, run_date)
     logger.info("Transform finished: %s", counts)
     return tables, rejected, counts
-
-
-
-if __name__ == "__main__":
-    extracted = {name: load_raw(name) for name in ["products", "customers", "carts"]}
-    tables, rejected, counts = transform_all(extracted)
-    print(counts)
-    print(len(tables["cart_items"]), "cart item rows")
-    for item in rejected:
-        if item["entity"] == "carts":
-            print(item["entity"], item["record_id"], item["reason"])
-    print(tables["cart_items"].head(3).to_string())

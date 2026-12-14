@@ -2,9 +2,8 @@ from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
 from app.services.query_service import fetch_all, fetch_one
 from etl.pipeline import AlreadyRunningError, create_run, run_pipeline
 router = APIRouter(prefix="/pipeline", tags=["pipeline"])
-# response_model=None keeps FastAPI's normal JSON output, so values keep their normal format.
 
-RUN_COLUMNS = ("run_id, status, load_type, source, started_at, ended_at, duration_seconds, " "extracted_count, valid_count, rejected_count, inserted_count, " "updated_count, unchanged_count, error_message")
+RUN_COLUMNS = ("run_id, status, load_type, source, started_at, ended_at, duration_seconds, " "extracted_count, valid_count, rejected_count, inserted_count, " "updated_count, unchanged_count, error_message, " "raw_folder, processed_folder, rejected_folder")
 
 
 @router.post("/run", status_code=202, response_model=None)

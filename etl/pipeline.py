@@ -1,11 +1,13 @@
 import json
 from datetime import datetime
+from pathlib import Path
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
-from app.config import SOURCE_API_URL
+from app.config import BASE_DIR, PROCESSED_DATA_DIR, RAW_DATA_DIR, REJECTED_DATA_DIR, SOURCE_API_URL
 from app.database import create_tables, engine
 from app.utils.logger import get_logger
 from etl.extract import ExtractError, extract_all
+from etl.files import run_folder_name
 from etl.load import load_all
 from etl.transform import transform_all
 
@@ -29,9 +31,7 @@ def create_run(load_type: str) -> int:
     try:
         with engine.begin() as connection:
             run_id = connection.execute(
-                text("INSERT INTO pipeline_runs (status, load_type, source) "
-                     "VALUES ('PENDING', :load_type, :source) RETURNING run_id"),
-                {"load_type": load_type, "source": SOURCE_API_URL}).scalar()
+                text("INSERT INTO pipeline_runs (status, load_type, source) ""VALUES ('PENDING', :load_type, :source) RETURNING run_id"),{"load_type": load_type, "source": SOURCE_API_URL}).scalar()
     except IntegrityError:
         raise AlreadyRunningError("A pipeline run is already in progress") from None
     logger.info("Run %s created (%s)", run_id, load_type)
@@ -54,13 +54,21 @@ def save_rejected(run_id: int, rejected: list) -> None:
              "raw_record": json.dumps(item["record"])} for item in rejected]
     with engine.begin() as connection:
         connection.execute(text(
-            "INSERT INTO rejected_records (run_id, entity, record_id, reason, raw_record) "
-            "VALUES (:run_id, :entity, :record_id, :reason, CAST(:raw_record AS JSONB))"), rows)
+            "INSERT INTO rejected_records (run_id, entity, record_id, reason, raw_record) " "VALUES (:run_id, :entity, :record_id, :reason, CAST(:raw_record AS JSONB))"), rows)
+
+
+def folder_label(base_dir: Path, subfolder: str) -> str:
+    return (base_dir.relative_to(BASE_DIR) / subfolder).as_posix()
 
 
 def run_pipeline(run_id: int, load_type: str) -> str:
     started = datetime.now()
-    update_run(run_id, status="RUNNING", started_at=started)
+    run_date = started.date()
+    subfolder = run_folder_name(run_date, run_id)
+    update_run(run_id, status="RUNNING", started_at=started,
+               raw_folder=folder_label(RAW_DATA_DIR, subfolder),
+               processed_folder=folder_label(PROCESSED_DATA_DIR, subfolder),
+               rejected_folder=folder_label(REJECTED_DATA_DIR, subfolder))
     logger.info("Run %s started", run_id)
 
     extracted_count = 0
@@ -69,9 +77,9 @@ def run_pipeline(run_id: int, load_type: str) -> str:
     totals = {"inserted": 0, "updated": 0, "unchanged": 0}
     error_message = None
     try:
-        extracted, summary = extract_all()
+        extracted, summary = extract_all(run_id, run_date)
         extracted_count = sum(item["count"] for item in summary.values())
-        tables, rejected, counts = transform_all(extracted)
+        tables, rejected, counts = transform_all(extracted, run_id, run_date)
         valid_count = sum(item["valid"] for item in counts.values())
         rejected_count = len(rejected)
         totals = load_all(tables, load_type)

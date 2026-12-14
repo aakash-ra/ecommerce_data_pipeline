@@ -24,7 +24,7 @@ def dirty_data():
 
 
 def make_fake_extract(extracted):
-    def fake_extract_all():
+    def fake_extract_all(*args):
         summary = {name: {"count": len(records), "extracted_at": "now"}
                    for name, records in extracted.items()}
         return extracted, summary
@@ -32,7 +32,7 @@ def make_fake_extract(extracted):
 
 
 def make_failing_extract(error):
-    def fake_extract_all():
+    def fake_extract_all(*args):
         raise error
     return fake_extract_all
 

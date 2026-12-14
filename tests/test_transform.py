@@ -1,3 +1,4 @@
+from datetime import date
 import json
 import pandas as pd
 import pytest
@@ -214,18 +215,18 @@ def test_transform_all_returns_counts_and_saves_files(monkeypatch, tmp_path):
         "customers": [good_customer(id=1)],
         "carts": [good_cart(id=1), good_cart(id=2, customer_id=999)],
     }
-    tables, rejected, counts = transform.transform_all(extracted)
+    tables, rejected, counts = transform.transform_all(extracted, 101, date(2026, 12, 11))
     assert counts["products"] == {"valid": 1, "rejected": 1}
     assert counts["customers"] == {"valid": 1, "rejected": 0}
     assert counts["carts"] == {"valid": 1, "rejected": 1}
     assert len(rejected) == 2
 
-    names = sorted(path.name for path in (tmp_path / "processed").glob("*/*"))
+    names = sorted(path.name for path in (tmp_path / "processed").glob("*/*/*"))
     assert "products.csv" in names
     assert "products.parquet" in names
     assert "cart_items.csv" in names
 
-    rejected_files = list((tmp_path / "rejected").glob("*/rejected_records.json"))
+    rejected_files = list((tmp_path / "rejected").glob("*/*/rejected_records.json"))
     assert len(rejected_files) == 1
     saved = json.loads(rejected_files[0].read_text(encoding="utf-8"))
     assert len(saved) == 2

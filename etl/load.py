@@ -1,5 +1,4 @@
 import hashlib
-import sys
 import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.engine import Connection
@@ -91,11 +90,3 @@ def load_all(tables: dict, load_type: str = "INCREMENTAL") -> dict:
                 totals[name] += result[name]
     return totals
 
-
-if __name__ == "__main__":
-    from etl.extract import extract_all
-    from etl.transform import transform_all
-    load_type = sys.argv[1].upper() if len(sys.argv) > 1 else "INCREMENTAL"
-    extracted, summary = extract_all()
-    tables, rejected, counts = transform_all(extracted)
-    print(load_type, load_all(tables, load_type))
