@@ -4,7 +4,9 @@ from pathlib import Path
 from sqlalchemy import text
 from sqlalchemy.engine import Connection
 from sqlalchemy.exc import IntegrityError
-from app.config import (BASE_DIR, HEARTBEAT_INTERVAL_SECONDS, HEARTBEAT_STALE_SECONDS,PIPELINE_TIMEOUT_MINUTES, PROCESSED_DATA_DIR, RAW_DATA_DIR,REJECTED_DATA_DIR, SOURCE_API_URL)
+from app.config import (BASE_DIR, HEARTBEAT_INTERVAL_SECONDS, HEARTBEAT_STALE_SECONDS,
+                        PIPELINE_TIMEOUT_MINUTES, PROCESSED_DATA_DIR, RAW_DATA_DIR,
+                        REJECTED_DATA_DIR, SOURCE_API_URL)
 from app.database import create_tables, engine
 from app.utils.logger import get_logger
 from etl.extract import ExtractError, extract_all
@@ -61,7 +63,7 @@ def recover_abandoned_runs() -> None:
                 logger.warning("Run %s marked as abandoned", row.run_id)
             connection.commit()
         finally:
-            connection.rollback()
+            connection.rollback()  # clears a failed UPDATE, so unlock can still work
             unlock(connection)
 
 
@@ -125,10 +127,7 @@ def execute_run(run_id: int, load_type: str) -> str:
     started = datetime.now()
     run_date = started.date()
     subfolder = run_folder_name(run_date, run_id)
-    update_run(run_id, status="RUNNING", started_at=started,
-               raw_folder=folder_label(RAW_DATA_DIR, subfolder),
-               processed_folder=folder_label(PROCESSED_DATA_DIR, subfolder),
-               rejected_folder=folder_label(REJECTED_DATA_DIR, subfolder))
+    update_run(run_id, status="RUNNING", started_at=started,raw_folder=folder_label(RAW_DATA_DIR, subfolder),processed_folder=folder_label(PROCESSED_DATA_DIR, subfolder),rejected_folder=folder_label(REJECTED_DATA_DIR, subfolder))
     logger.info("Run %s started", run_id)
 
     extracted_count = 0
@@ -145,8 +144,12 @@ def execute_run(run_id: int, load_type: str) -> str:
         rejected_count = len(rejected)
         check_timeout(started)
         totals = load_all(tables, load_type)
-        save_rejected(run_id, rejected)
         status = "PARTIAL_SUCCESS" if rejected_count > 0 else "SUCCESS"
+        try:
+            save_rejected(run_id, rejected)
+        except Exception as save_error:
+            error_message = ("Data was saved, but the rejected records could not be saved ""to the database (" + type(save_error).__name__ + "). ""They are in the rejected folder of this run")
+            logger.error("Run %s: %s", run_id, error_message)
     except Exception as error:
         status = "FAILED"
         known_error = isinstance(error, (ExtractError, PipelineTimeoutError))
