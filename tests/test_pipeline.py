@@ -1,6 +1,5 @@
 import pytest
 from sqlalchemy import text
-
 from app.database import engine
 from app.services.query_service import fetch_one
 from etl import pipeline, transform
@@ -17,16 +16,13 @@ def clean_data():
 
 def dirty_data():
     data = clean_data()
-    data["products"].append({"id": 2, "name": "Bad Item", "category": "clothing",
-                             "brand": "Puma", "price": -5.0, "discount_percentage": 0,
-                             "rating": 3, "stock": 1})
+    data["products"].append({"id": 2, "name": "Bad Item", "category": "clothing","brand": "Puma", "price": -5.0, "discount_percentage": 0,"rating": 3, "stock": 1})
     return data
 
 
 def make_fake_extract(extracted):
     def fake_extract_all(*args):
-        summary = {name: {"count": len(records), "extracted_at": "now"}
-                   for name, records in extracted.items()}
+        summary = {name: {"count": len(records), "extracted_at": "now"}for name, records in extracted.items()}
         return extracted, summary
     return fake_extract_all
 
@@ -138,12 +134,12 @@ def test_stale_run_is_cleared_automatically():
     stale_id = pipeline.create_run("INCREMENTAL")
     with engine.begin() as connection:
         connection.execute(text(
-            "UPDATE pipeline_runs SET created_at = CURRENT_TIMESTAMP - INTERVAL '2 hours'"))
+            "UPDATE pipeline_runs SET heartbeat_at = CURRENT_TIMESTAMP - INTERVAL '2 hours'"))
     new_id = pipeline.create_run("INCREMENTAL")
     stale = get_run(stale_id)
     assert new_id != stale_id
     assert stale["status"] == "FAILED"
-    assert "stale" in stale["error_message"]
+    assert "abandoned" in stale["error_message"]
 
 
 def test_full_load_type_is_recorded(monkeypatch):

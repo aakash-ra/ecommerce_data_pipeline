@@ -2,8 +2,9 @@ import json
 from datetime import datetime
 from pathlib import Path
 from sqlalchemy import text
+from sqlalchemy.engine import Connection
 from sqlalchemy.exc import IntegrityError
-from app.config import BASE_DIR, PROCESSED_DATA_DIR, RAW_DATA_DIR, REJECTED_DATA_DIR, SOURCE_API_URL
+from app.config import (BASE_DIR, HEARTBEAT_STALE_SECONDS, PROCESSED_DATA_DIR,RAW_DATA_DIR, REJECTED_DATA_DIR, SOURCE_API_URL)
 from app.database import create_tables, engine
 from app.utils.logger import get_logger
 from etl.extract import ExtractError, extract_all
@@ -12,22 +13,56 @@ from etl.load import load_all
 from etl.transform import transform_all
 
 logger = get_logger("pipeline")
+
+PIPELINE_LOCK_KEY = 703001
+
+
 class AlreadyRunningError(Exception):
     pass
 
 
-def mark_stale_runs() -> None:
-    with engine.begin() as connection:
-        connection.execute(text(
-            "UPDATE pipeline_runs SET status = 'FAILED', ended_at = CURRENT_TIMESTAMP, "
-            "error_message = 'Run did not finish (marked as stale)' "
-            "WHERE status IN ('PENDING', 'RUNNING') "
-            "AND created_at < CURRENT_TIMESTAMP - INTERVAL '30 minutes'"))
+def try_lock(connection: Connection) -> bool:
+    got_lock = connection.execute(
+        text("SELECT pg_try_advisory_lock(:key)"), {"key": PIPELINE_LOCK_KEY}).scalar()
+    connection.commit()
+    return bool(got_lock)
+
+
+def unlock(connection: Connection) -> None:
+    connection.execute(text("SELECT pg_advisory_unlock(:key)"), {"key": PIPELINE_LOCK_KEY})
+    connection.commit()
+
+
+def recover_abandoned_runs() -> None:
+    with engine.connect() as connection:
+        old_runs = connection.execute(text(
+            "SELECT run_id FROM pipeline_runs WHERE status IN ('PENDING', 'RUNNING') "
+            "AND COALESCE(heartbeat_at, created_at) "
+            "< CURRENT_TIMESTAMP - CAST(:stale_seconds AS INTEGER) * INTERVAL '1 second'"),
+            {"stale_seconds": HEARTBEAT_STALE_SECONDS}).all()
+        connection.commit()
+        if not old_runs:
+            return
+        if not try_lock(connection):
+            logger.info("Old run found, but its pipeline still holds the lock. Leaving it alone")
+            return
+        try:
+            for row in old_runs:
+                connection.execute(text(
+                    "UPDATE pipeline_runs SET status = 'FAILED', ended_at = CURRENT_TIMESTAMP, "
+                    "error_message = 'Run was abandoned (no heartbeat and no lock holder)' "
+                    "WHERE run_id = :run_id AND status IN ('PENDING', 'RUNNING')"),
+                    {"run_id": row.run_id})
+                logger.warning("Run %s marked as abandoned", row.run_id)
+            connection.commit()
+        finally:
+            connection.rollback()  # clears a failed UPDATE, so unlock can still work
+            unlock(connection)
 
 
 def create_run(load_type: str) -> int:
     create_tables()
-    mark_stale_runs()
+    recover_abandoned_runs()
     try:
         with engine.begin() as connection:
             run_id = connection.execute(
@@ -49,9 +84,7 @@ def update_run(run_id: int, **fields: object) -> None:
 def save_rejected(run_id: int, rejected: list) -> None:
     if not rejected:
         return
-    rows = [{"run_id": run_id, "entity": item["entity"],
-             "record_id": str(item["record_id"]), "reason": item["reason"],
-             "raw_record": json.dumps(item["record"])} for item in rejected]
+    rows = [{"run_id": run_id, "entity": item["entity"],"record_id": str(item["record_id"]), "reason": item["reason"],"raw_record": json.dumps(item["record"])} for item in rejected]
     with engine.begin() as connection:
         connection.execute(text(
             "INSERT INTO rejected_records (run_id, entity, record_id, reason, raw_record) " "VALUES (:run_id, :entity, :record_id, :reason, CAST(:raw_record AS JSONB))"), rows)
@@ -61,7 +94,7 @@ def folder_label(base_dir: Path, subfolder: str) -> str:
     return (base_dir.relative_to(BASE_DIR) / subfolder).as_posix()
 
 
-def run_pipeline(run_id: int, load_type: str) -> str:
+def execute_run(run_id: int, load_type: str) -> str:
     started = datetime.now()
     run_date = started.date()
     subfolder = run_folder_name(run_date, run_id)
@@ -106,6 +139,18 @@ def run_pipeline(run_id: int, load_type: str) -> str:
     )
     logger.info("Run %s finished: %s", run_id, status)
     return status
+
+
+def run_pipeline(run_id: int, load_type: str) -> str:
+    with engine.connect() as lock_connection:
+        if not try_lock(lock_connection):
+            logger.error("Run %s could not start: another pipeline holds the lock", run_id)
+            update_run(run_id, status="FAILED", ended_at=datetime.now(),error_message="Another pipeline run holds the lock")
+            return "FAILED"
+        try:
+            return execute_run(run_id, load_type)
+        finally:
+            unlock(lock_connection)
 
 
 def run_now(load_type: str = "INCREMENTAL") -> tuple[int, str]:
