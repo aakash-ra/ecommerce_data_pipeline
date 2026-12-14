@@ -96,3 +96,10 @@ CREATE TABLE IF NOT EXISTS rejected_records (
 );
 
 CREATE INDEX IF NOT EXISTS idx_rejected_run ON rejected_records (run_id);
+
+
+ALTER TABLE pipeline_runs ADD COLUMN IF NOT EXISTS raw_folder VARCHAR(255);
+
+ALTER TABLE pipeline_runs ADD COLUMN IF NOT EXISTS processed_folder VARCHAR(255);
+
+ALTER TABLE pipeline_runs ADD COLUMN IF NOT EXISTS rejected_folder VARCHAR(255);
