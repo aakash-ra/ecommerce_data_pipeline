@@ -23,6 +23,8 @@ TABLES = [
       "discounted_price", "total"]),
 ]
 
+BATCH_SIZE = 500
+
 
 def json_default(value: object) -> str:
     if isinstance(value, Decimal):
@@ -41,44 +43,35 @@ def dataframe_to_rows(table: pd.DataFrame) -> list:
     return cleaned.to_dict("records")
 
 
-def upsert_table(connection: Connection, table: str, key_columns: list,
-                 columns: list, rows: list) -> dict:
-    key_text = ", ".join(key_columns)
+def stage_table(connection: Connection, table: str, columns: list, data: pd.DataFrame) -> None:
+    stage = "stage_" + table
     all_columns = columns + ["record_hash"]
+    connection.execute(text(
+        "CREATE TEMP TABLE " + stage + " (LIKE " + table + " INCLUDING DEFAULTS) ON COMMIT DROP"))
+    insert_sql = ("INSERT INTO " + stage + " (" + ", ".join(all_columns) + ") VALUES (" + ", ".join(":" + column for column in all_columns) + ")")
+    for start in range(0, len(data), BATCH_SIZE):
+        rows = dataframe_to_rows(data.iloc[start:start + BATCH_SIZE])
+        for row in rows:
+            row["record_hash"] = make_hash(row, columns)
+        connection.execute(text(insert_sql), rows)
 
-    existing = {}
-    result = connection.execute(text("SELECT " + key_text + ", record_hash FROM " + table))
-    for record in result:
-        values = tuple(record)
-        existing[values[:-1]] = values[-1]
 
-    inserted = 0
-    updated = 0
-    unchanged = 0
-    to_write = []
-    for row in rows:
-        row["record_hash"] = make_hash(row, columns)
-        key = tuple(row[column] for column in key_columns)
-        if key not in existing:
-            inserted += 1
-            to_write.append(row)
-        elif existing[key] != row["record_hash"]:
-            updated += 1
-            to_write.append(row)
-        else:
-            unchanged += 1
+def merge_table(connection: Connection, table: str, key_columns: list, columns: list, staged_count: int) -> dict:
+    stage = "stage_" + table
+    all_columns = columns + ["record_hash"]
+    column_list = ", ".join(all_columns)
+    select_list = ", ".join("s." + column for column in all_columns)
+    same_key = " AND ".join("t." + column + " = s." + column for column in key_columns)
+    set_list = ", ".join(column + " = s." + column for column in all_columns if column not in key_columns)
 
-    if to_write:
-        column_list = ", ".join(all_columns)
-        placeholders = ", ".join(":" + column for column in all_columns)
-        update_list = ", ".join(column + " = EXCLUDED." + column
-                                for column in all_columns if column not in key_columns)
-        sql = ("INSERT INTO " + table + " (" + column_list + ") VALUES (" + placeholders + ") "
-               "ON CONFLICT (" + key_text + ") DO UPDATE SET " + update_list
-               + ", updated_at = CURRENT_TIMESTAMP")
-        connection.execute(text(sql), to_write)
-
-    return {"inserted": inserted, "updated": updated, "unchanged": unchanged}
+    inserted = connection.execute(text(
+        "INSERT INTO " + table + " (" + column_list + ") "
+        "SELECT " + select_list + " FROM " + stage + " s "
+        "WHERE NOT EXISTS (SELECT 1 FROM " + table + " t WHERE " + same_key + ")")).rowcount
+    updated = connection.execute(text(
+        "UPDATE " + table + " t SET " + set_list + ", updated_at = CURRENT_TIMESTAMP "
+        "FROM " + stage + " s WHERE " + same_key + " AND t.record_hash <> s.record_hash")).rowcount
+    return {"inserted": inserted, "updated": updated,"unchanged": staged_count - inserted - updated}
 
 
 def clear_tables(connection: Connection) -> None:
@@ -91,8 +84,7 @@ def save_commit_marker(connection: Connection, run_id: int, totals: dict) -> Non
         "UPDATE pipeline_runs SET load_committed_at = CURRENT_TIMESTAMP, "
         "inserted_count = :inserted, updated_count = :updated, unchanged_count = :unchanged "
         "WHERE run_id = :run_id"),
-        {"inserted": totals["inserted"], "updated": totals["updated"],
-         "unchanged": totals["unchanged"], "run_id": run_id})
+        {"inserted": totals["inserted"], "updated": totals["updated"],"unchanged": totals["unchanged"], "run_id": run_id})
 
 
 def load_all(tables: dict, load_type: str = "INCREMENTAL", run_id: int | None = None) -> dict:
@@ -101,8 +93,9 @@ def load_all(tables: dict, load_type: str = "INCREMENTAL", run_id: int | None = 
         if load_type == "FULL":
             clear_tables(connection)
         for table, key_columns, columns in TABLES:
-            rows = dataframe_to_rows(tables[table])
-            result = upsert_table(connection, table, key_columns, columns, rows)
+            stage_table(connection, table, columns, tables[table])
+        for table, key_columns, columns in TABLES:
+            result = merge_table(connection, table, key_columns, columns, len(tables[table]))
             logger.info("Loaded %s: %s", table, result)
             for name in totals:
                 totals[name] += result[name]

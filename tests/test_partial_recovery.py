@@ -6,8 +6,6 @@ from etl import load, pipeline, transform
 
 class Crash(BaseException):
     pass
-
-
 def mixed_data():
     return {
         "products": [
@@ -57,14 +55,14 @@ def test_successful_load_saves_the_marker_and_counts(client):
 
 
 def test_failed_load_leaves_no_marker_and_no_data(monkeypatch):
-    real_upsert = load.upsert_table
+    real_merge = load.merge_table
 
-    def fail_on_cart_items(connection, table, key_columns, columns, rows):
+    def fail_on_cart_items(connection, table, key_columns, columns, staged_count):
         if table == "cart_items":
             raise RuntimeError("cart items broke")
-        return real_upsert(connection, table, key_columns, columns, rows)
+        return real_merge(connection, table, key_columns, columns, staged_count)
 
-    monkeypatch.setattr(load, "upsert_table", fail_on_cart_items)
+    monkeypatch.setattr(load, "merge_table", fail_on_cart_items)
     run_id, status = pipeline.run_now()
     row = get_run(run_id)
     assert status == "FAILED"
