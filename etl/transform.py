@@ -11,13 +11,14 @@ logger = get_logger("transform")
 PRODUCT_COLUMNS = ["product_id", "name", "category", "brand", "price","discount_percentage", "rating", "stock"]
 CUSTOMER_COLUMNS = ["customer_id", "first_name", "last_name", "full_name","email", "phone", "city", "state", "country"]
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+MAX_INT = 2147483647
 
 CART_COLUMNS = ["cart_id", "customer_id", "total_quantity", "cart_total"]
-CART_ITEM_COLUMNS = ["cart_id", "customer_id", "product_id", "quantity",
-                     "price", "discounted_price", "total"]
+CART_ITEM_COLUMNS = ["cart_id", "customer_id", "product_id", "quantity", "price", "discounted_price", "total"]
 
-def make_rejected(entity: str, record: dict, reason: str) -> dict:
-    return {"entity": entity, "record_id": record.get("id"), "reason": reason, "record": record}
+def make_rejected(entity: str, record: object, reason: str) -> dict:
+    record_id = record.get("id") if isinstance(record, dict) else None
+    return {"entity": entity, "record_id": record_id, "reason": reason, "record": record}
 
 
 def is_missing(value: object) -> bool:
@@ -26,6 +27,18 @@ def is_missing(value: object) -> bool:
 
 def is_number(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def is_whole_number(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def check_id(value: object, label: str = "id") -> str | None:
+    if not is_whole_number(value):
+        return "invalid type: " + label
+    if not 1 <= value <= MAX_INT:
+        return "invalid " + label
+    return None
 
 
 TWO_PLACES = Decimal("0.01")
@@ -44,18 +57,24 @@ def calc_discounted_price(price: Decimal, discount: Decimal) -> Decimal:
     return round_decimal(price * (100 - discount) / 100)
 
 
-def check_product(record: dict) -> str | None:
+def check_product(record: object) -> str | None:
+    if not isinstance(record, dict):
+        return "invalid record structure"
     for field in ["id", "name", "category", "price", "stock"]:
         if is_missing(record.get(field)):
             return "missing field: " + field
-    if not isinstance(record["id"], int):
-        return "invalid type: id"
+    reason = check_id(record["id"])
+    if reason is not None:
+        return reason
     if not isinstance(record["name"], str) or not isinstance(record["category"], str):
         return "invalid type: name or category"
     if not is_number(record["price"]):
         return "invalid type: price"
-    if not isinstance(record["stock"], int):
+    if not is_whole_number(record["stock"]):
         return "invalid type: stock"
+    brand = record.get("brand")
+    if brand is not None and not isinstance(brand, str):
+        return "invalid type: brand"
     if record["price"] < 0:
         return "negative price"
     if record["stock"] < 0:
@@ -117,16 +136,23 @@ def clean_text(value: object) -> str | None:
     return str(value).strip()
 
 
-def check_customer(record: dict) -> str | None:
+def check_customer(record: object) -> str | None:
+    if not isinstance(record, dict):
+        return "invalid record structure"
     for field in ["id", "first_name", "last_name", "email"]:
         if is_missing(record.get(field)):
             return "missing field: " + field
-    if not isinstance(record["id"], int):
-        return "invalid type: id"
+    reason = check_id(record["id"])
+    if reason is not None:
+        return reason
     if not isinstance(record["first_name"], str) or not isinstance(record["last_name"], str):
         return "invalid type: name"
     if not isinstance(record["email"], str) or not EMAIL_PATTERN.match(record["email"].strip()):
         return "invalid email"
+    for field in ["phone", "city", "state", "country"]:
+        value = record.get(field)
+        if value is not None and not isinstance(value, str):
+            return "invalid type: " + field
     return None
 
 
@@ -171,8 +197,10 @@ def check_item(item: object, valid_product_ids: set) -> str | None:
     for field in ["product_id", "quantity", "price"]:
         if is_missing(item.get(field)):
             return "item missing field: " + field
-    if not isinstance(item["product_id"], int) or not isinstance(item["quantity"], int):
+    if not is_whole_number(item["product_id"]) or not is_whole_number(item["quantity"]):
         return "item invalid type: product_id or quantity"
+    if not 1 <= item["product_id"] <= MAX_INT:
+        return "item invalid id: product_id"
     if not is_number(item["price"]):
         return "item invalid type: price"
     if item["quantity"] < 0:
@@ -187,12 +215,18 @@ def check_item(item: object, valid_product_ids: set) -> str | None:
     return None
 
 
-def check_cart(record: dict, valid_customer_ids: set, valid_product_ids: set) -> str | None:
+def check_cart(record: object, valid_customer_ids: set, valid_product_ids: set) -> str | None:
+    if not isinstance(record, dict):
+        return "invalid record structure"
     for field in ["id", "customer_id", "items"]:
         if is_missing(record.get(field)):
             return "missing field: " + field
-    if not isinstance(record["id"], int) or not isinstance(record["customer_id"], int):
-        return "invalid type: id or customer_id"
+    reason = check_id(record["id"])
+    if reason is not None:
+        return reason
+    reason = check_id(record["customer_id"], "customer_id")
+    if reason is not None:
+        return reason
     if not isinstance(record["items"], list) or len(record["items"]) == 0:
         return "cart has no items"
     if record["customer_id"] not in valid_customer_ids:
@@ -242,8 +276,7 @@ def transform_carts(raw_carts: list, customers: pd.DataFrame,
             })
             cart_total += total
             total_quantity += item["quantity"]
-        carts.append({"cart_id": record["id"], "customer_id": record["customer_id"],
-                      "total_quantity": total_quantity, "cart_total": round_decimal(cart_total)})
+        carts.append({"cart_id": record["id"], "customer_id": record["customer_id"],"total_quantity": total_quantity, "cart_total": round_decimal(cart_total)})
     carts_table = pd.DataFrame(carts, columns=CART_COLUMNS)
     items_table = pd.DataFrame(items, columns=CART_ITEM_COLUMNS)
     return carts_table, items_table, rejected
@@ -268,8 +301,7 @@ def transform_all(extracted: dict) -> tuple[dict, list, dict]:
     customers, rejected_customers = transform_customers(extracted["customers"])
     carts, cart_items, rejected_carts = transform_carts(extracted["carts"], customers, products)
 
-    tables = {"products": products, "customers": customers,
-              "carts": carts, "cart_items": cart_items}
+    tables = {"products": products, "customers": customers,"carts": carts, "cart_items": cart_items}
     rejected = rejected_products + rejected_customers + rejected_carts
     counts = {
         "products": {"valid": len(products), "rejected": len(rejected_products)},
