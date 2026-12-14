@@ -9,7 +9,7 @@ from app.database import create_tables, engine
 from app.utils.logger import get_logger
 from etl.extract import ExtractError, extract_all
 from etl.files import run_folder_name
-from etl.load import load_all
+from etl.load import EmptySourceError, load_all
 from etl.rejected import prepare_rejected_rows
 from etl.transform import transform_all
 
@@ -69,7 +69,7 @@ def recover_abandoned_runs() -> None:
                 logger.warning("Run %s recovered after it was abandoned", row.run_id)
             connection.commit()
         finally:
-            connection.rollback()  # clears a failed UPDATE, so unlock can still work
+            connection.rollback()
             unlock(connection)
 
 
@@ -142,7 +142,7 @@ def execute_run(run_id: int, load_type: str) -> str:
     extracted_count = 0
     valid_count = 0
     rejected_count = 0
-    totals = {"inserted": 0, "updated": 0, "unchanged": 0}
+    totals = {"inserted": 0, "updated": 0, "unchanged": 0, "deleted": 0}
     error_message = None
     try:
         extracted, summary = extract_all(run_id, run_date)
@@ -161,7 +161,7 @@ def execute_run(run_id: int, load_type: str) -> str:
             logger.error("Run %s: %s", run_id, error_message)
     except Exception as error:
         status = "FAILED"
-        known_error = isinstance(error, (ExtractError, PipelineTimeoutError))
+        known_error = isinstance(error, (ExtractError, PipelineTimeoutError, EmptySourceError))
         error_message = str(error) if known_error else type(error).__name__
         logger.error("Run %s failed: %s", run_id, error_message)
 
@@ -176,8 +176,7 @@ def execute_run(run_id: int, load_type: str) -> str:
         rejected_count=rejected_count,
         inserted_count=totals["inserted"],
         updated_count=totals["updated"],
-        unchanged_count=totals["unchanged"],
-        error_message=error_message,
+        unchanged_count=totals["unchanged"], deleted_count=totals["deleted"], error_message=error_message,
     )
     logger.info("Run %s finished: %s", run_id, status)
     return status

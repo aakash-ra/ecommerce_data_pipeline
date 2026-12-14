@@ -34,14 +34,14 @@ def test_unchanged_rows_are_not_updated():
     before = fetch_one("SELECT updated_at FROM products WHERE product_id = 1")["updated_at"]
     totals = load.load_all(build_tables([product()]))
     after = fetch_one("SELECT updated_at FROM products WHERE product_id = 1")["updated_at"]
-    assert totals == {"inserted": 0, "updated": 0, "unchanged": 4}
+    assert totals == {"inserted": 0, "updated": 0, "unchanged": 4, "deleted": 0}
     assert before == after
 
 
 def test_only_the_changed_row_is_updated():
     load.load_all(build_tables([product()]))
     totals = load.load_all(build_tables([product(stock=6)]))
-    assert totals == {"inserted": 0, "updated": 1, "unchanged": 3}
+    assert totals == {"inserted": 0, "updated": 1, "unchanged": 3, "deleted": 0}
     assert fetch_one("SELECT stock FROM products WHERE product_id = 1")["stock"] == 6
 
 

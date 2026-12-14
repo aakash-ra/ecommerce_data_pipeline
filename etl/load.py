@@ -26,6 +26,10 @@ TABLES = [
 BATCH_SIZE = 500
 
 
+class EmptySourceError(Exception):
+    pass
+
+
 def json_default(value: object) -> str:
     if isinstance(value, Decimal):
         return format(value, "f")
@@ -48,7 +52,8 @@ def stage_table(connection: Connection, table: str, columns: list, data: pd.Data
     all_columns = columns + ["record_hash"]
     connection.execute(text(
         "CREATE TEMP TABLE " + stage + " (LIKE " + table + " INCLUDING DEFAULTS) ON COMMIT DROP"))
-    insert_sql = ("INSERT INTO " + stage + " (" + ", ".join(all_columns) + ") VALUES (" + ", ".join(":" + column for column in all_columns) + ")")
+    insert_sql = ("INSERT INTO " + stage + " (" + ", ".join(all_columns) + ") VALUES ("
+                  + ", ".join(":" + column for column in all_columns) + ")")
     for start in range(0, len(data), BATCH_SIZE):
         rows = dataframe_to_rows(data.iloc[start:start + BATCH_SIZE])
         for row in rows:
@@ -71,7 +76,7 @@ def merge_table(connection: Connection, table: str, key_columns: list, columns: 
     updated = connection.execute(text(
         "UPDATE " + table + " t SET " + set_list + ", updated_at = CURRENT_TIMESTAMP "
         "FROM " + stage + " s WHERE " + same_key + " AND t.record_hash <> s.record_hash")).rowcount
-    return {"inserted": inserted, "updated": updated,"unchanged": staged_count - inserted - updated}
+    return {"inserted": inserted, "updated": updated, "unchanged": staged_count - inserted - updated}
 
 
 def clear_tables(connection: Connection) -> None:
@@ -79,25 +84,49 @@ def clear_tables(connection: Connection) -> None:
         connection.execute(text("DELETE FROM " + table))
 
 
+def check_not_empty(connection: Connection, table: str, staged_count: int) -> None:
+    if staged_count > 0:
+        return
+    has_rows = connection.execute(text("SELECT EXISTS (SELECT 1 FROM " + table + ")")).scalar()
+    if has_rows:
+        raise EmptySourceError("Source returned 0 valid " + table + ", but the database has some. Nothing was deleted")
+
+
+def delete_missing(connection: Connection, table: str, key_columns: list) -> int:
+    stage = "stage_" + table
+    same_key = " AND ".join("t." + column + " = s." + column for column in key_columns)
+    return connection.execute(text(
+        "DELETE FROM " + table + " t "
+        "WHERE NOT EXISTS (SELECT 1 FROM " + stage + " s WHERE " + same_key + ")")).rowcount
+
+
 def save_commit_marker(connection: Connection, run_id: int, totals: dict) -> None:
     connection.execute(text(
         "UPDATE pipeline_runs SET load_committed_at = CURRENT_TIMESTAMP, "
-        "inserted_count = :inserted, updated_count = :updated, unchanged_count = :unchanged "
-        "WHERE run_id = :run_id"),
-        {"inserted": totals["inserted"], "updated": totals["updated"],"unchanged": totals["unchanged"], "run_id": run_id})
+        "inserted_count = :inserted, updated_count = :updated, unchanged_count = :unchanged, "
+        "deleted_count = :deleted WHERE run_id = :run_id"),
+        {"inserted": totals["inserted"], "updated": totals["updated"],
+         "unchanged": totals["unchanged"], "deleted": totals["deleted"], "run_id": run_id})
 
 
 def load_all(tables: dict, load_type: str = "INCREMENTAL", run_id: int | None = None) -> dict:
-    totals = {"inserted": 0, "updated": 0, "unchanged": 0}
+    totals = {"inserted": 0, "updated": 0, "unchanged": 0, "deleted": 0}
     with engine.begin() as connection:
         if load_type == "FULL":
             clear_tables(connection)
         for table, key_columns, columns in TABLES:
             stage_table(connection, table, columns, tables[table])
+        if load_type != "FULL":
+            for table, key_columns, columns in TABLES:
+                check_not_empty(connection, table, len(tables[table]))
+            for table, key_columns, columns in reversed(TABLES):
+                deleted = delete_missing(connection, table, key_columns)
+                logger.info("Deleted from %s: %s", table, deleted)
+                totals["deleted"] += deleted
         for table, key_columns, columns in TABLES:
             result = merge_table(connection, table, key_columns, columns, len(tables[table]))
             logger.info("Loaded %s: %s", table, result)
-            for name in totals:
+            for name in result:
                 totals[name] += result[name]
         if run_id is not None:
             save_commit_marker(connection, run_id, totals)

@@ -43,7 +43,7 @@ def count(table):
 
 def test_first_load_inserts_everything():
     totals = load.load_all(build_tables(*sample_raw()))
-    assert totals == {"inserted": 9, "updated": 0, "unchanged": 0}
+    assert totals == {"inserted": 9, "updated": 0, "unchanged": 0, "deleted": 0}
     assert count("products") == 2
     assert count("customers") == 2
     assert count("carts") == 2
@@ -53,7 +53,7 @@ def test_first_load_inserts_everything():
 def test_repeated_load_creates_no_duplicates():
     load.load_all(build_tables(*sample_raw()))
     totals = load.load_all(build_tables(*sample_raw()))
-    assert totals == {"inserted": 0, "updated": 0, "unchanged": 9}
+    assert totals == {"inserted": 0, "updated": 0, "unchanged": 9, "deleted": 0}
     assert count("products") == 2
     assert count("cart_items") == 3
 
@@ -63,7 +63,7 @@ def test_changed_price_is_updated():
     load.load_all(build_tables(products, customers, carts))
     products[0]["price"] = 120.0
     totals = load.load_all(build_tables(products, customers, carts))
-    assert totals == {"inserted": 0, "updated": 1, "unchanged": 8}
+    assert totals == {"inserted": 0, "updated": 1, "unchanged": 8, "deleted": 0}
     row = fetch_one("SELECT price, discounted_price FROM products WHERE product_id = 1")
     assert float(row["price"]) == 120.0
     assert float(row["discounted_price"]) == pytest.approx(108.0)
@@ -74,7 +74,7 @@ def test_new_product_is_inserted_on_incremental_load():
     load.load_all(build_tables(products, customers, carts))
     products.append(product(id=3, name="Orbit Bag"))
     totals = load.load_all(build_tables(products, customers, carts))
-    assert totals == {"inserted": 1, "updated": 0, "unchanged": 9}
+    assert totals == {"inserted": 1, "updated": 0, "unchanged": 9, "deleted": 0}
     assert count("products") == 3
 
 
@@ -83,7 +83,7 @@ def test_full_load_replaces_the_data():
     load.load_all(build_tables(products, customers, carts))
     smaller = build_tables([products[0]], customers, [carts[1]])
     totals = load.load_all(smaller, "FULL")
-    assert totals == {"inserted": 5, "updated": 0, "unchanged": 0}
+    assert totals == {"inserted": 5, "updated": 0, "unchanged": 0, "deleted": 0}
     assert count("products") == 1
     assert count("carts") == 1
     assert count("cart_items") == 1
