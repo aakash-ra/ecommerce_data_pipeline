@@ -5,7 +5,7 @@ from pathlib import Path
 from sqlalchemy import text
 from sqlalchemy.engine import Connection
 from sqlalchemy.exc import IntegrityError
-from app.config import (BASE_DIR, HEARTBEAT_INTERVAL_SECONDS, HEARTBEAT_STALE_SECONDS,PROCESSED_DATA_DIR, RAW_DATA_DIR, REJECTED_DATA_DIR, SOURCE_API_URL)
+from app.config import (BASE_DIR, HEARTBEAT_INTERVAL_SECONDS, HEARTBEAT_STALE_SECONDS, PIPELINE_TIMEOUT_MINUTES, PROCESSED_DATA_DIR, RAW_DATA_DIR, REJECTED_DATA_DIR, SOURCE_API_URL)
 from app.database import create_tables, engine
 from app.utils.logger import get_logger
 from etl.extract import ExtractError, extract_all
@@ -19,6 +19,10 @@ PIPELINE_LOCK_KEY = 703001
 
 
 class AlreadyRunningError(Exception):
+    pass
+
+
+class PipelineTimeoutError(Exception):
     pass
 
 
@@ -75,6 +79,13 @@ def keep_beating(run_id: int, stop_signal: threading.Event) -> None:
             logger.warning("Heartbeat of run %s failed: %s", run_id, type(error).__name__)
 
 
+def check_timeout(started: datetime) -> None:
+    seconds_used = (datetime.now() - started).total_seconds()
+    if seconds_used > PIPELINE_TIMEOUT_MINUTES * 60:
+        raise PipelineTimeoutError(
+            "Run stopped: time limit of " + str(PIPELINE_TIMEOUT_MINUTES) + " minutes passed")
+
+
 def create_run(load_type: str) -> int:
     create_tables()
     recover_abandoned_runs()
@@ -99,7 +110,7 @@ def update_run(run_id: int, **fields: object) -> None:
 def save_rejected(run_id: int, rejected: list) -> None:
     if not rejected:
         return
-    rows = [{"run_id": run_id, "entity": item["entity"],"record_id": str(item["record_id"]), "reason": item["reason"], "raw_record": json.dumps(item["record"])} for item in rejected]
+    rows = [{"run_id": run_id, "entity": item["entity"],"record_id": str(item["record_id"]), "reason": item["reason"],"raw_record": json.dumps(item["record"])} for item in rejected]
     with engine.begin() as connection:
         connection.execute(text(
             "INSERT INTO rejected_records (run_id, entity, record_id, reason, raw_record) " "VALUES (:run_id, :entity, :record_id, :reason, CAST(:raw_record AS JSONB))"), rows)
@@ -127,15 +138,18 @@ def execute_run(run_id: int, load_type: str) -> str:
     try:
         extracted, summary = extract_all(run_id, run_date)
         extracted_count = sum(item["count"] for item in summary.values())
+        check_timeout(started)
         tables, rejected, counts = transform_all(extracted, run_id, run_date)
         valid_count = sum(item["valid"] for item in counts.values())
         rejected_count = len(rejected)
+        check_timeout(started)
         totals = load_all(tables, load_type)
         save_rejected(run_id, rejected)
         status = "PARTIAL_SUCCESS" if rejected_count > 0 else "SUCCESS"
     except Exception as error:
         status = "FAILED"
-        error_message = str(error) if isinstance(error, ExtractError) else type(error).__name__
+        known_error = isinstance(error, (ExtractError, PipelineTimeoutError))
+        error_message = str(error) if known_error else type(error).__name__
         logger.error("Run %s failed: %s", run_id, error_message)
 
     ended = datetime.now()
