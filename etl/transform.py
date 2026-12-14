@@ -1,4 +1,5 @@
 import json
+import math
 import re
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
@@ -12,13 +13,28 @@ PRODUCT_COLUMNS = ["product_id", "name", "category", "brand", "price","discount_
 CUSTOMER_COLUMNS = ["customer_id", "first_name", "last_name", "full_name","email", "phone", "city", "state", "country"]
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 MAX_INT = 2147483647
+MAX_PRICE = 9999999999
+MAX_AMOUNT = 999999999999
+PRODUCT_TEXT_LIMITS = {"name": 200, "category": 100, "brand": 100}
+CUSTOMER_TEXT_LIMITS = {"first_name": 100, "last_name": 100, "email": 255, "phone": 30,"city": 100, "state": 100, "country": 100}
 
 CART_COLUMNS = ["cart_id", "customer_id", "total_quantity", "cart_total"]
-CART_ITEM_COLUMNS = ["cart_id", "customer_id", "product_id", "quantity", "price", "discounted_price", "total"]
+CART_ITEM_COLUMNS = ["cart_id", "customer_id", "product_id", "quantity","price", "discounted_price", "total"]
+
+def clean_for_json(value: object) -> object:
+    if isinstance(value, float) and not math.isfinite(value):
+        return str(value)
+    if isinstance(value, dict):
+        return {key: clean_for_json(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [clean_for_json(item) for item in value]
+    return value
+
 
 def make_rejected(entity: str, record: object, reason: str) -> dict:
     record_id = record.get("id") if isinstance(record, dict) else None
-    return {"entity": entity, "record_id": record_id, "reason": reason, "record": record}
+    return {"entity": entity, "record_id": record_id, "reason": reason,
+            "record": clean_for_json(record)}
 
 
 def is_missing(value: object) -> bool:
@@ -29,8 +45,20 @@ def is_number(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
+def is_finite_number(value: object) -> bool:
+    return isinstance(value, int) or math.isfinite(value)
+
+
 def is_whole_number(value: object) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
+
+
+def too_long(record: dict, limits: dict) -> str | None:
+    for field, limit in limits.items():
+        value = record.get(field)
+        if isinstance(value, str) and len(value.strip()) > limit:
+            return field + " too long"
+    return None
 
 
 def check_id(value: object, label: str = "id") -> str | None:
@@ -75,10 +103,21 @@ def check_product(record: object) -> str | None:
     brand = record.get("brand")
     if brand is not None and not isinstance(brand, str):
         return "invalid type: brand"
+    reason = too_long(record, PRODUCT_TEXT_LIMITS)
+    if reason is not None:
+        return reason
+    if not is_finite_number(record["price"]):
+        return "invalid number: price"
     if record["price"] < 0:
         return "negative price"
     if record["stock"] < 0:
         return "negative stock"
+    if record["price"] > MAX_PRICE:
+        return "price too large"
+    if record["stock"] > MAX_INT:
+        return "stock too large"
+    if round_decimal(to_decimal(record["price"])) * record["stock"] > MAX_AMOUNT:
+        return "stock value too large"
     discount = record.get("discount_percentage")
     if discount is not None and (not is_number(discount) or not 0 <= discount <= 100):
         return "invalid discount_percentage"
@@ -153,6 +192,11 @@ def check_customer(record: object) -> str | None:
         value = record.get(field)
         if value is not None and not isinstance(value, str):
             return "invalid type: " + field
+    reason = too_long(record, CUSTOMER_TEXT_LIMITS)
+    if reason is not None:
+        return reason
+    if len(record["first_name"].strip()) + len(record["last_name"].strip()) + 1 > 200:
+        return "full_name too long"
     return None
 
 
@@ -203,13 +247,23 @@ def check_item(item: object, valid_product_ids: set) -> str | None:
         return "item invalid id: product_id"
     if not is_number(item["price"]):
         return "item invalid type: price"
+    if not is_finite_number(item["price"]):
+        return "invalid number: price"
     if item["quantity"] < 0:
         return "negative quantity"
+    if item["quantity"] == 0:
+        return "zero quantity"
+    if item["quantity"] > MAX_INT:
+        return "quantity too large"
     if item["price"] < 0:
         return "negative price"
+    if item["price"] > MAX_PRICE:
+        return "price too large"
     discount = item.get("discount_percentage")
     if discount is not None and (not is_number(discount) or not 0 <= discount <= 100):
         return "invalid discount_percentage"
+    if round_decimal(to_decimal(item["price"])) * item["quantity"] > MAX_AMOUNT:
+        return "item total too large"
     if item["product_id"] not in valid_product_ids:
         return "unknown product"
     return None
@@ -232,6 +286,8 @@ def check_cart(record: object, valid_customer_ids: set, valid_product_ids: set) 
     if record["customer_id"] not in valid_customer_ids:
         return "unknown customer"
     seen_products = set()
+    total_quantity = 0
+    total_amount = Decimal("0")
     for item in record["items"]:
         reason = check_item(item, valid_product_ids)
         if reason is not None:
@@ -239,6 +295,12 @@ def check_cart(record: object, valid_customer_ids: set, valid_product_ids: set) 
         if item["product_id"] in seen_products:
             return "duplicate product in cart"
         seen_products.add(item["product_id"])
+        total_quantity += item["quantity"]
+        total_amount += round_decimal(to_decimal(item["price"])) * item["quantity"]
+    if total_quantity > MAX_INT:
+        return "total quantity too large"
+    if total_amount > MAX_AMOUNT:
+        return "cart total too large"
     return None
 
 
@@ -276,7 +338,8 @@ def transform_carts(raw_carts: list, customers: pd.DataFrame,
             })
             cart_total += total
             total_quantity += item["quantity"]
-        carts.append({"cart_id": record["id"], "customer_id": record["customer_id"],"total_quantity": total_quantity, "cart_total": round_decimal(cart_total)})
+        carts.append({"cart_id": record["id"], "customer_id": record["customer_id"],
+                      "total_quantity": total_quantity, "cart_total": round_decimal(cart_total)})
     carts_table = pd.DataFrame(carts, columns=CART_COLUMNS)
     items_table = pd.DataFrame(items, columns=CART_ITEM_COLUMNS)
     return carts_table, items_table, rejected
@@ -301,7 +364,8 @@ def transform_all(extracted: dict) -> tuple[dict, list, dict]:
     customers, rejected_customers = transform_customers(extracted["customers"])
     carts, cart_items, rejected_carts = transform_carts(extracted["carts"], customers, products)
 
-    tables = {"products": products, "customers": customers,"carts": carts, "cart_items": cart_items}
+    tables = {"products": products, "customers": customers,
+              "carts": carts, "cart_items": cart_items}
     rejected = rejected_products + rejected_customers + rejected_carts
     counts = {
         "products": {"valid": len(products), "rejected": len(rejected_products)},
