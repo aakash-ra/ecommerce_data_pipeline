@@ -1,4 +1,6 @@
 import hashlib
+import json
+from decimal import Decimal
 import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.engine import Connection
@@ -22,9 +24,16 @@ TABLES = [
 ]
 
 
+def json_default(value: object) -> str:
+    if isinstance(value, Decimal):
+        return format(value, "f")
+    return str(value)
+
+
 def make_hash(row: dict, columns: list) -> str:
-    joined = "|".join(str(row[column]) for column in columns)
-    return hashlib.sha256(joined.encode("utf-8")).hexdigest()
+    values = {column: row[column] for column in columns}
+    canonical = json.dumps(values, sort_keys=True, separators=(",", ":"), default=json_default)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def dataframe_to_rows(table: pd.DataFrame) -> list:
