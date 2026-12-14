@@ -77,7 +77,16 @@ def clear_tables(connection: Connection) -> None:
         connection.execute(text("DELETE FROM " + table))
 
 
-def load_all(tables: dict, load_type: str = "INCREMENTAL") -> dict:
+def save_commit_marker(connection: Connection, run_id: int, totals: dict) -> None:
+    connection.execute(text(
+        "UPDATE pipeline_runs SET load_committed_at = CURRENT_TIMESTAMP, "
+        "inserted_count = :inserted, updated_count = :updated, unchanged_count = :unchanged "
+        "WHERE run_id = :run_id"),
+        {"inserted": totals["inserted"], "updated": totals["updated"],
+         "unchanged": totals["unchanged"], "run_id": run_id})
+
+
+def load_all(tables: dict, load_type: str = "INCREMENTAL", run_id: int | None = None) -> dict:
     totals = {"inserted": 0, "updated": 0, "unchanged": 0}
     with engine.begin() as connection:
         if load_type == "FULL":
@@ -88,5 +97,6 @@ def load_all(tables: dict, load_type: str = "INCREMENTAL") -> dict:
             logger.info("Loaded %s: %s", table, result)
             for name in totals:
                 totals[name] += result[name]
+        if run_id is not None:
+            save_commit_marker(connection, run_id, totals)
     return totals
-

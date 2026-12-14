@@ -52,7 +52,7 @@ def test_rejected_storage_failure_keeps_the_loaded_data(monkeypatch):
 
 
 def test_load_failure_marks_the_run_failed_and_saves_nothing(monkeypatch):
-    def broken_load(tables, load_type):
+    def broken_load(tables, load_type, run_id=None):
         raise RuntimeError("load broke")
 
     monkeypatch.setattr(pipeline, "load_all", broken_load)
