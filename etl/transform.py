@@ -1,6 +1,7 @@
 import json
 import re
 from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
 import pandas as pd
 from app.config import PROCESSED_DATA_DIR, RAW_DATA_DIR, REJECTED_DATA_DIR
 from app.utils.logger import get_logger
@@ -25,6 +26,22 @@ def is_missing(value: object) -> bool:
 
 def is_number(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+TWO_PLACES = Decimal("0.01")
+ONE_PLACE = Decimal("0.1")
+
+
+def to_decimal(value: int | float | Decimal) -> Decimal:
+    return Decimal(str(value))
+
+
+def round_decimal(value: Decimal, places: Decimal = TWO_PLACES) -> Decimal:
+    return value.quantize(places, rounding=ROUND_HALF_UP)
+
+
+def calc_discounted_price(price: Decimal, discount: Decimal) -> Decimal:
+    return round_decimal(price * (100 - discount) / 100)
 
 
 def check_product(record: dict) -> str | None:
@@ -64,21 +81,25 @@ def transform_products(raw_products: list) -> tuple[pd.DataFrame, list]:
             rejected.append(make_rejected("products", record, reason))
             continue
         seen_ids.add(record["id"])
+        price = round_decimal(to_decimal(record["price"]))
+        discount = round_decimal(to_decimal(record.get("discount_percentage") or 0))
+        rating = record.get("rating")
+        if rating is not None:
+            rating = round_decimal(to_decimal(rating), ONE_PLACE)
         valid.append({
             "product_id": record["id"],
             "name": record["name"].strip(),
             "category": record["category"].strip().lower(),
             "brand": record.get("brand") or "Unknown",
-            "price": record["price"],
-            "discount_percentage": record.get("discount_percentage") or 0,
-            "rating": record.get("rating"),
+            "price": price,
+            "discount_percentage": discount,
+            "rating": rating,
             "stock": record["stock"],
+            "discounted_price": calc_discounted_price(price, discount),
+            "stock_value": round_decimal(price * record["stock"]),
         })
 
-    products = pd.DataFrame(valid, columns=PRODUCT_COLUMNS)
-    products["discounted_price"] = (
-        products["price"] * (1 - products["discount_percentage"] / 100)).round(2)
-    products["stock_value"] = (products["price"] * products["stock"]).round(2)
+    products = pd.DataFrame(valid, columns=PRODUCT_COLUMNS + ["discounted_price", "stock_value"])
     products["availability"] = "Out of Stock"
     products.loc[products["stock"] > 0, "availability"] = "In Stock"
     return products, rejected
@@ -203,25 +224,26 @@ def transform_carts(raw_carts: list, customers: pd.DataFrame,
             rejected.append(make_rejected("carts", record, reason))
             continue
         seen_ids.add(record["id"])
-        cart_total = 0
+        cart_total = Decimal("0.00")
         total_quantity = 0
         for item in record["items"]:
-            discount = item.get("discount_percentage") or 0
-            discounted_price = round(item["price"] * (1 - discount / 100), 2)
-            total = round(discounted_price * item["quantity"], 2)
+            price = round_decimal(to_decimal(item["price"]))
+            discount = round_decimal(to_decimal(item.get("discount_percentage") or 0))
+            discounted_price = calc_discounted_price(price, discount)
+            total = round_decimal(discounted_price * item["quantity"])
             items.append({
                 "cart_id": record["id"],
                 "customer_id": record["customer_id"],
                 "product_id": item["product_id"],
                 "quantity": item["quantity"],
-                "price": item["price"],
+                "price": price,
                 "discounted_price": discounted_price,
                 "total": total,
             })
             cart_total += total
             total_quantity += item["quantity"]
         carts.append({"cart_id": record["id"], "customer_id": record["customer_id"],
-                      "total_quantity": total_quantity, "cart_total": round(cart_total, 2)})
+                      "total_quantity": total_quantity, "cart_total": round_decimal(cart_total)})
     carts_table = pd.DataFrame(carts, columns=CART_COLUMNS)
     items_table = pd.DataFrame(items, columns=CART_ITEM_COLUMNS)
     return carts_table, items_table, rejected
