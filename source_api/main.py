@@ -1,13 +1,33 @@
 import json
+import os
+import secrets
 import time
 from pathlib import Path
-from fastapi import FastAPI, HTTPException, Query
+from dotenv import load_dotenv
+from fastapi import Depends, FastAPI, HTTPException, Query, Security
+from fastapi.security import APIKeyHeader
 
-app = FastAPI(title="Source API")
+load_dotenv()
+
+DESCRIPTION = ("Fake source system for the pipeline. " "The /admin endpoints change the source data and need the X-API-Key header: "
+               "press Authorize and paste your key. Products, customers and carts are open for reading.")
+
+app = FastAPI(title="Source API", description=DESCRIPTION)
+
+api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+UNAUTHORIZED = {401: {"description": "Missing or wrong API key"}}
 
 DATA_DIR = Path(__file__).parent / "data"
 SLOW_SECONDS = 15
 simulation = {"mode": "normal", "count": 0}
+
+
+def require_api_key(api_key: str | None = Security(api_key_header)) -> None:
+    expected = os.getenv("API_KEY")
+    if not expected or api_key is None:
+        raise HTTPException(status_code=401, detail="Invalid or missing API key")
+    if not secrets.compare_digest(api_key.encode("utf-8"), expected.encode("utf-8")):
+        raise HTTPException(status_code=401, detail="Invalid or missing API key")
 
 
 def load_data(file_name: str) -> list:
@@ -58,7 +78,7 @@ def get_carts(skip: int = Query(0, ge=0), limit: int = Query(20, ge=1, le=100)) 
     return paginate(load_data("carts.json"), skip, limit, "carts")
 
 
-@app.post("/admin/add-product")
+@app.post("/admin/add-product", dependencies=[Depends(require_api_key)], responses=UNAUTHORIZED)
 def add_product(name: str, category: str, brand: str, price: float,
                 stock: int = 50, discount_percentage: float = 0, rating: float = 4.0) -> dict:
     products = load_data("products.json")
@@ -71,7 +91,7 @@ def add_product(name: str, category: str, brand: str, price: float,
     return product
 
 
-@app.put("/admin/products/{product_id}/price")
+@app.put("/admin/products/{product_id}/price", dependencies=[Depends(require_api_key)], responses=UNAUTHORIZED)
 def change_price(product_id: int, price: float) -> dict:
     products = load_data("products.json")
     for product in products:
@@ -82,9 +102,8 @@ def change_price(product_id: int, price: float) -> dict:
     raise HTTPException(status_code=404, detail="Product not found")
 
 
-@app.post("/admin/simulate")
-def set_simulation(mode: str = Query("normal", pattern="^(normal|error|slow|flaky)$"),
-                   count: int = 2) -> dict:
+@app.post("/admin/simulate", dependencies=[Depends(require_api_key)], responses=UNAUTHORIZED)
+def set_simulation(mode: str = Query("normal", pattern="^(normal|error|slow|flaky)$"),count: int = 2) -> dict:
     simulation["mode"] = mode
     simulation["count"] = count
     return simulation
