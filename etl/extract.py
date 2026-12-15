@@ -33,8 +33,9 @@ def get_page(endpoint: str, skip: int, limit: int) -> dict:
             return data
         except (requests.RequestException, ValueError, ExtractError) as error:
             last_error = error
+            reason = str(error) if isinstance(error, ExtractError) else type(error).__name__
             logger.warning("Attempt %s of %s failed for %s: %s",
-                           attempt, MAX_RETRIES, endpoint, error)
+                           attempt, MAX_RETRIES, endpoint, reason)
             if attempt < MAX_RETRIES:
                 time.sleep(attempt)
     raise ExtractError("Could not get " + endpoint + " after "
