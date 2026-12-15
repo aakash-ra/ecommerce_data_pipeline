@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Ecommerce Data Pipeline",
-    "description": "Requests for the source API (port 8001) and the pipeline API (port 8000).\n\nBefore you start the pipeline requests:\n1. Open the collection, then the Variables tab.\n2. In the row api_key, type the value of API_KEY from your .env file into the CURRENT VALUE column only. Leave the INITIAL VALUE empty so the key is never saved or shared with the collection.\n3. Click Save.\n\nOnly the requests in the Pipeline folder need the key. Postman sends it as the header X-API-Key.",
+    "description": "Requests for the source API (port 8001) and the pipeline API (port 8000).\n\nBefore you start the requests that need the API key:\n1. Open the collection, then the Variables tab.\n2. In the row api_key, type the value of API_KEY from your .env file into the CURRENT VALUE column only. Leave the INITIAL VALUE empty so the key is never saved or shared with the collection.\n3. Click Save.\n\nThese need the key (Postman sends it as the header X-API-Key): the Pipeline folder of the pipeline API and the Admin folder of the source API. All other requests are open.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -173,7 +173,7 @@
         },
         {
           "name": "Admin (these change the source data)",
-          "description": "These requests change the source data or its behaviour. Run 'Simulate: normal' afterwards. To restore the data files run: .\\venv\\Scripts\\python.exe source_api\\seed_data.py",
+          "description": "These requests change the source data and need the X-API-Key header. The key comes from the api_key collection variable (set its current value from API_KEY in your .env file). Without a valid key the answer is 401.",
           "item": [
             {
               "name": "Add a product",
@@ -220,7 +220,7 @@
                     }
                   ]
                 },
-                "description": "Adds a new product with the next free id. The values go in the URL (Params tab). This changes source_api/data/products.json. The next incremental run inserts it. Expect 200."
+                "description": "Adds a new product with the next free id. The values go in the URL (Params tab). This changes source_api/data/products.json. The next incremental run inserts it. Expect 200. Needs the API key: expect 401 without it."
               }
             },
             {
@@ -246,7 +246,7 @@
                     }
                   ]
                 },
-                "description": "Changes the price of product 1. This changes source_api/data/products.json. The next incremental run updates it. Use another id in the URL for another product. Expect 200, or 404 for an unknown id."
+                "description": "Changes the price of product 1. This changes source_api/data/products.json. The next incremental run updates it. Use another id in the URL for another product. Expect 200, or 404 for an unknown id. Needs the API key: expect 401 without it."
               }
             },
             {
@@ -270,7 +270,7 @@
                     }
                   ]
                 },
-                "description": "Back to normal behaviour. Expect 200."
+                "description": "Back to normal behaviour. Expect 200. Needs the API key: expect 401 without it."
               }
             },
             {
@@ -294,7 +294,7 @@
                     }
                   ]
                 },
-                "description": "Every products, customers and carts request now returns 500. Expect 200 for this call."
+                "description": "Every products, customers and carts request now returns 500. Expect 200 for this call. Needs the API key: expect 401 without it."
               }
             },
             {
@@ -318,7 +318,7 @@
                     }
                   ]
                 },
-                "description": "Every response now waits 15 seconds (longer than the pipeline timeout). Expect 200 for this call."
+                "description": "Every response now waits 15 seconds (longer than the pipeline timeout). Expect 200 for this call. Needs the API key: expect 401 without it."
               }
             },
             {
@@ -346,10 +346,57 @@
                     }
                   ]
                 },
-                "description": "The next 2 requests fail with 500, then it works again. Expect 200 for this call."
+                "description": "The next 2 requests fail with 500, then it works again. Expect 200 for this call. Needs the API key: expect 401 without it."
+              }
+            },
+            {
+              "name": "No API key (expect 401)",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{source_url}}/admin/simulate?mode=normal",
+                  "host": [
+                    "{{source_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "simulate"
+                  ],
+                  "query": [
+                    {
+                      "key": "mode",
+                      "value": "normal"
+                    }
+                  ]
+                },
+                "description": "Same request as Simulate: normal, but sent without any key. Expect 401 with {\"detail\": \"Invalid or missing API key\"}."
               }
             }
-          ]
+          ],
+          "auth": {
+            "type": "apikey",
+            "apikey": [
+              {
+                "key": "key",
+                "value": "X-API-Key",
+                "type": "string"
+              },
+              {
+                "key": "value",
+                "value": "{{api_key}}",
+                "type": "string"
+              },
+              {
+                "key": "in",
+                "value": "header",
+                "type": "string"
+              }
+            ]
+          }
         }
       ]
     },
