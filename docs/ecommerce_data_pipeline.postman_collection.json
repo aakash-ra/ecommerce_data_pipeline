@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Ecommerce Data Pipeline",
-    "description": "Requests for the source API (port 8001) and the pipeline API (port 8000).",
+    "description": "Requests for the source API (port 8001) and the pipeline API (port 8000).\n\nBefore you start the pipeline requests:\n1. Open the collection, then the Variables tab.\n2. In the row api_key, type the value of API_KEY from your .env file into the CURRENT VALUE column only. Leave the INITIAL VALUE empty so the key is never saved or shared with the collection.\n3. Click Save.\n\nOnly the requests in the Pipeline folder need the key. Postman sends it as the header X-API-Key.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -660,7 +660,7 @@
         },
         {
           "name": "Pipeline",
-          "description": "",
+          "description": "These requests need the X-API-Key header. The key comes from the api_key collection variable (set its current value from API_KEY in your .env file). Without a valid key the answer is 401.",
           "item": [
             {
               "name": "Run pipeline (incremental)",
@@ -683,7 +683,7 @@
                     }
                   ]
                 },
-                "description": "Starts a run in the background. Expect 202 and a run_id, or 409 if a run is already active."
+                "description": "Starts a run in the background. Expect 202 and a run_id, 409 if a run is already active, or 401 without a valid API key."
               }
             },
             {
@@ -707,7 +707,7 @@
                     }
                   ]
                 },
-                "description": "Deletes the four data tables and loads everything again. Expect 202, or 409."
+                "description": "Deletes the four data tables and loads everything again. Expect 202, 409 if a run is already active, or 401 without a valid API key."
               }
             },
             {
@@ -731,7 +731,7 @@
                     }
                   ]
                 },
-                "description": "Only incremental or full are allowed. Expect 422."
+                "description": "Only incremental or full are allowed. Expect 422 with a valid key (401 without one)."
               }
             },
             {
@@ -749,7 +749,7 @@
                     "status"
                   ]
                 },
-                "description": "The latest run and whether a run is active. Expect 200."
+                "description": "The latest run and whether a run is active. Expect 200, or 401 without a valid API key."
               }
             },
             {
@@ -777,7 +777,7 @@
                     }
                   ]
                 },
-                "description": "Expect 200."
+                "description": "Newest run first. Each run shows its counts (inserted, updated, unchanged, deleted, rejected), heartbeat_at, load_committed_at and its three run folders. Expect 200."
               }
             },
             {
@@ -796,7 +796,7 @@
                     "{{run_id}}"
                   ]
                 },
-                "description": "Change the run_id collection variable to the run you want. Expect 200, or 404 for an unknown run."
+                "description": "Change the run_id collection variable to the run you want. Expect 200, or 404 for an unknown run. raw_folder, processed_folder and rejected_folder show where this run's files are saved."
               }
             },
             {
@@ -824,7 +824,7 @@
                     }
                   ]
                 },
-                "description": "Expect 200."
+                "description": "Every rejected record with its reason (for example: negative price, invalid id, unknown product). Expect 200."
               }
             },
             {
@@ -888,10 +888,89 @@
                     }
                   ]
                 },
-                "description": "Expect 200."
+                "description": "Change the run_id collection variable to the run you want. Expect 200."
+              }
+            },
+            {
+              "name": "No API key (expect 401)",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/pipeline/status",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "pipeline",
+                    "status"
+                  ]
+                },
+                "description": "Same request as Pipeline status, but sent without any key. Expect 401 with {\"detail\": \"Invalid or missing API key\"}."
+              }
+            },
+            {
+              "name": "Wrong API key (expect 401)",
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "X-API-Key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "wrong-key-123",
+                      "type": "string"
+                    },
+                    {
+                      "key": "in",
+                      "value": "header",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{api_url}}/pipeline/status",
+                  "host": [
+                    "{{api_url}}"
+                  ],
+                  "path": [
+                    "pipeline",
+                    "status"
+                  ]
+                },
+                "description": "Same request as Pipeline status, but with a wrong key (wrong-key-123). Expect 401 with {\"detail\": \"Invalid or missing API key\"}."
               }
             }
-          ]
+          ],
+          "auth": {
+            "type": "apikey",
+            "apikey": [
+              {
+                "key": "key",
+                "value": "X-API-Key",
+                "type": "string"
+              },
+              {
+                "key": "value",
+                "value": "{{api_key}}",
+                "type": "string"
+              },
+              {
+                "key": "in",
+                "value": "header",
+                "type": "string"
+              }
+            ]
+          }
         },
         {
           "name": "Analytics",
@@ -982,6 +1061,10 @@
     {
       "key": "api_url",
       "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "api_key",
+      "value": ""
     },
     {
       "key": "run_id",
